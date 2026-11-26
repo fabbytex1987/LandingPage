@@ -85,7 +85,7 @@ h1, h2, h3, p { margin-top: 0; }
   content: ""; position: absolute; left: 0; bottom: 0; width: 68%; height: 74%;
   background: var(--cream); z-index: -1;
 }
-.hero-visual img { width: 100%; aspect-ratio: 4/5; height: auto; object-fit: cover; object-position: center; }
+.hero-visual img { width: 100%; aspect-ratio: 4/5; height: auto; object-fit: contain; object-position: center; }
 .hero-visual figcaption {
   position: absolute; right: 2.5rem; bottom: .5rem; color: var(--muted);
   font: italic .88rem var(--serif);
@@ -107,8 +107,8 @@ h1, h2, h3, p { margin-top: 0; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
 .product-card { min-width: 0; }
 .product-card-image { display: block; position: relative; overflow: hidden; background: var(--cream); }
-.product-card-image img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform .6s ease; }
-.product-card-image:hover img { transform: scale(1.025); }
+.product-card-image img { width: 100%; aspect-ratio: 4/5; object-fit: contain; transition: transform .6s ease; }
+.product-card-image:hover img { transform: none; }
 .image-index { position: absolute; right: 1rem; bottom: 1rem; color: white; font: italic 1.1rem var(--serif); text-shadow: 0 1px 6px #333; }
 .product-card-copy { padding: 1.35rem .1rem; }
 .product-card-copy .eyebrow { margin-bottom: .35rem; font-size: .63rem; }
@@ -133,7 +133,7 @@ h1, h2, h3, p { margin-top: 0; }
   max-width: 1050px; margin: 0 auto;
 }
 .testimonio { margin: 0; padding: 0 0 1.25rem; border-bottom: 1px solid var(--line); }
-.testimonio img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: var(--cream); }
+.testimonio img { width: 100%; aspect-ratio: 4/5; object-fit: contain; background: var(--cream); }
 .testimonio blockquote { margin: 1rem 0 .45rem; font: italic 1.2rem/1.35 var(--serif); }
 .testimonio figcaption { color: var(--clay); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
 .contact-section {
@@ -153,7 +153,7 @@ h1, h2, h3, p { margin-top: 0; }
 .product-layout { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(350px,.92fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .product-gallery { min-width: 0; background: var(--cream); }
 .carrusel { margin: 0; text-align: center; }
-.carrusel img { width: 100%; max-width: none; aspect-ratio: 4/5; height: auto; object-fit: cover; border-radius: 0; box-shadow: none; }
+.carrusel img { width: 100%; max-width: none; aspect-ratio: 4/5; height: auto; object-fit: contain; border-radius: 0; box-shadow: none; }
 .selected-color { padding: .8rem 1rem 0; color: var(--muted); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; }
 .controles { display: flex; justify-content: center; gap: .6rem; margin: 0; padding: 0 0 1rem; }
 .controles button { width: 42px; height: 42px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
