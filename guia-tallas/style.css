@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #26251f;
+  background: #f5f1e8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 32px, 640px); margin: 40px auto; }
+header { margin-bottom: 24px; }
+.brand { color: #495638; font-weight: 650; }
+h1, h2 { font-family: Georgia, serif; margin: 0; }
+h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); }
+h2 { font-size: 1.45rem; }
+p { line-height: 1.55; }
+main > section { background: #fffdf8; border: 1px solid #dcd7cb; border-radius: 18px; padding: clamp(16px, 5vw, 28px); }
+.tabs, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs { margin-bottom: 24px; }
+button, input, select { font: inherit; color: inherit; }
+button, .button { border: 1px solid #a49e8d; border-radius: 9px; padding: 10px 14px; min-height: 44px; background: #fffdf8; cursor: pointer; }
+button[aria-pressed="true"] { background: #e4ead7; border-color: #677257; }
+button.primary, .button.primary { background: #35482d; color: white; border-color: #35482d; font-weight: 600; }
+button:disabled { opacity: .65; cursor: default; }
+label { display: block; margin: 12px 0 6px; font-weight: 600; }
+input, select { display: block; width: min(100%, 230px); padding: 10px; min-height: 44px; border: 1px solid #a49e8d; border-radius: 8px; background: white; }
+#manual-form button, #capture-area { margin-top: 18px; }
+.preview { background: #292923; border-radius: 10px; margin: 10px 0; overflow: hidden; text-align: center; }
+video { display: block; width: 100%; max-height: 52vh; object-fit: contain; }
+.hint { color: #56554b; font-size: .93rem; }
+.status:empty { display: none; }
+.status { font-weight: 600; }
+.result { margin-top: 18px; background: #edf0e5; border-radius: 12px; padding: 16px; }
+dl { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+dt { color: #505546; }
+dd { margin: 2px 0 0; font-weight: 650; }
+:focus-visible { outline: 3px solid #8b4929; outline-offset: 3px; }
+[hidden] { display: none !important; }
+#catalog-status:empty { display: none; }
+#fit-panel { margin-top: 18px; }
+#camera-extra:not(:empty) { margin-bottom: 12px; }
+#verify-form button, #whatsapp { margin-top: 12px; }
+#whatsapp { display: inline-flex; align-items: center; text-decoration: none; }
+#comparison { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fffdf8; }
+caption, th, td { padding: 8px; text-align: left; }
+th, td { border-bottom: 1px solid #dcd7cb; }

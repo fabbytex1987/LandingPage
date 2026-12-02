@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "whatsapp": "593968604535",
+  "products": [
+    {
+      "id": "flowers-piloto",
+      "name": "Abrigo Flowers · tabla piloto",
+      "status": "pilot",
+      "tableType": "body",
+      "unit": "cm",
+      "measures": [
+        "bust",
+        "waist",
+        "hip"
+      ],
+      "source": {
+        "file": "size_chart.json (tabla piloto original)"
+      },
+      "sizes": [
+        {
+          "size": "XS",
+          "values": {
+            "bust": {
+              "min": 78,
+              "max": 84
+            },
+            "waist": {
+              "min": 60,
+              "max": 66
+            },
+            "hip": {
+              "min": 82,
+              "max": 88
+            }
+          }
+        },
+        {
+          "size": "S",
+          "values": {
+            "bust": {
+              "min": 85,
+              "max": 90
+            },
+            "waist": {
+              "min": 67,
+              "max": 72
+            },
+            "hip": {
+              "min": 89,
+              "max": 96
+            }
+          }
+        },
+        {
+          "size": "M",
+          "values": {
+            "bust": {
+              "min": 91,
+              "max": 96
+            },
+            "waist": {
+              "min": 73,
+              "max": 78
+            },
+            "hip": {
+              "min": 97,
+              "max": 104
+            }
+          }
+        },
+        {
+          "size": "L",
+          "values": {
+            "bust": {
+              "min": 97,
+              "max": 104
+            },
+            "waist": {
+              "min": 79,
+              "max": 86
+            },
+            "hip": {
+              "min": 105,
+              "max": 112
+            }
+          }
+        },
+        {
+          "size": "XL",
+          "values": {
+            "bust": {
+              "min": 105,
+              "max": 112
+            },
+            "waist": {
+              "min": 87,
+              "max": 94
+            },
+            "hip": {
+              "min": 113,
+              "max": 120
+            }
+          }
+        },
+        {
+          "size": "XXL",
+          "values": {
+            "bust": {
+              "min": 113,
+              "max": 120
+            },
+            "waist": {
+              "min": 95,
+              "max": 102
+            },
+            "hip": {
+              "min": 121,
+              "max": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abrigo-flowers",
+      "name": "Abrigo Flowers largo 3/4",
+      "status": "pending",
+      "productPage": "../productos/abrigo.html",
+      "colors": [
+        "Beige",
+        "Negro",
+        "Terracota",
+        "Café",
+        "Verde Militar",
+        "Azul Marino",
+        "Palo de Rosa"
+      ]
+    },
+    {
+      "id": "jacket-flowers",
+      "name": "Jacket Flowers corto",
+      "status": "pending",
+      "productPage": "../productos/jacket.html",
+      "colors": [
+        "Camel",
+        "Beige",
+        "Negro",
+        "Café"
+      ]
+    },
+    {
+      "id": "abrigo-botones",
+      "name": "Abrigo con botones",
+      "status": "pending",
+      "productPage": "../productos/botones.html",
+      "colors": [
+        "Azul Marino",
+        "Beige",
+        "Café Oscuro",
+        "Gris",
+        "Hueso",
+        "Mostaza",
+        "Negro",
+        "Verde Militar",
+        "Vino"
+      ]
+    },
+    {
+      "id": "abrigo-sherpa",
+      "name": "Abrigo sherpa texturizado",
+      "status": "pending",
+      "productPage": "../productos/abrigo-sherpa.html",
+      "colors": [
+        "Beige"
+      ]
+    }
+  ]
+}

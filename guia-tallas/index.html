@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuentra tu talla | Ñukawa Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <a id="back-to-product" hidden>Volver a la prenda</a>
+      <p class="brand">Ñukawa Studio</p>
+      <h1>Encuentra tu talla</h1>
+      <p>Usa la cámara o ingresa tus medidas en centímetros.</p>
+    </header>
+    <section aria-label="Asistente de tallas">
+      <label for="product">Elige tu prenda</label>
+      <select id="product" disabled></select>
+      <p id="catalog-status" class="hint" role="status">Cargando prendas…</p>
+      <div id="fit-panel" hidden>
+      <div class="tabs" role="group" aria-label="Método">
+        <button type="button" id="camera-tab" aria-pressed="true">Con cámara</button>
+        <button type="button" id="manual-tab" aria-pressed="false">Con cinta métrica</button>
+      </div>
+      <form id="camera-form">
+        <label for="height">Tu estatura en centímetros</label>
+        <input id="height" name="height" type="number" min="120" max="220" step="0.1" inputmode="decimal" placeholder="Ej. 165" required>
+        <p class="hint">Coloca el dispositivo fijo y nivelado. Deja espacio para que se vean tu cabeza y tus pies. Usa ropa que siga el contorno del cuerpo.</p>
+        <div id="camera-extra"></div>
+        <button class="primary" type="submit" id="start">Activar cámara</button>
+        <div id="capture-area" hidden>
+          <h2 id="step">Primera toma · De frente</h2>
+          <p id="pose-help"></p>
+          <div class="preview"><video id="camera" muted playsinline></video></div>
+          <div class="actions">
+            <button class="primary" id="capture" type="button">Capturar de frente</button>
+            <button id="stop" type="button">Cerrar cámara</button>
+          </div>
+        </div>
+        <p class="hint">Las imágenes se procesan en tu dispositivo, sin guardarse ni enviarse.</p>
+      </form>
+      <form id="manual-form" hidden>
+        <div id="manual-fields"></div>
+        <button class="primary" type="submit">Consultar talla</button>
+      </form>
+      <p id="status" class="status" role="status" aria-atomic="true"></p>
+      <section id="result" class="result" aria-label="Resultado" tabindex="-1" hidden>
+        <h2 id="result-title"></h2>
+        <p id="result-detail"></p>
+        <dl id="result-measures"></dl>
+        <div id="comparison" hidden></div>
+        <form id="verify-form" hidden>
+          <h3>Confirma con cinta</h3>
+          <div id="verify-fields"></div>
+          <button type="submit">Actualizar mi talla</button>
+        </form>
+        <div id="order" hidden>
+          <div id="color-picker" hidden>
+            <label for="color">Elige el color</label>
+            <select id="color"></select>
+          </div>
+          <a class="button primary" id="whatsapp" target="_blank" rel="noopener noreferrer" hidden>Consultar por WhatsApp</a>
+        </div>
+      </section>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
