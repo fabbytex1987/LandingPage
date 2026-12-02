@@ -8,6 +8,10 @@ const video = byId('camera');
 const start = byId('start');
 const capture = byId('capture');
 const captureArea = byId('capture-area');
+const switchCamera = byId('switch-camera');
+const captureDelay = byId('capture-delay');
+const cancelCapture = byId('cancel-capture');
+const countdown = byId('countdown');
 const status = byId('status');
 const result = byId('result');
 const productSelect = byId('product');
@@ -25,6 +29,7 @@ let catalog;
 let product;
 let assessment;
 let stream;
+let facing = 'user';
 let front;
 let generation = 0;
 
@@ -209,17 +214,33 @@ function showResult(measurements, estimated) {
   result.focus();
 }
 
-function stopCamera() {
-  generation++;
+function releaseStream() {
   stream?.getTracks().forEach((track) => track.stop());
   stream = undefined;
   video.srcObject = null;
+}
+
+function setCaptureReady(ready) {
+  capture.disabled = !ready;
+  switchCamera.disabled = !ready;
+  captureDelay.disabled = !ready;
+}
+
+function clearCountdown() {
+  countdown.hidden = true;
+  cancelCapture.hidden = true;
+}
+
+function stopCamera() {
+  generation++;
+  releaseStream();
+  clearCountdown();
   canvas.width = canvas.height = 0;
   front = undefined;
   captureArea.hidden = true;
   start.hidden = false;
   start.disabled = false;
-  capture.disabled = false;
+  setCaptureReady(false);
   cameraForm.querySelectorAll('input').forEach((input) => { input.readOnly = false; });
 }
 
@@ -253,6 +274,71 @@ byId('stop').addEventListener('click', () => {
 });
 window.addEventListener('pagehide', stopCamera);
 
+async function openCamera(selection, fallbackFacing, current) {
+  const opened = await navigator.mediaDevices.getUserMedia({
+    video: { ...selection, width: { ideal: 960 }, height: { ideal: 720 } },
+    audio: false,
+  });
+  if (current !== generation) {
+    opened.getTracks().forEach((track) => track.stop());
+    return false;
+  }
+  stream = opened;
+  const settings = opened.getVideoTracks()[0].getSettings();
+  facing = settings.facingMode === 'environment' ? 'environment'
+    : settings.facingMode === 'user' ? 'user' : fallbackFacing;
+  switchCamera.textContent = facing === 'user' ? 'Usar cámara trasera' : 'Usar cámara frontal';
+  video.srcObject = stream;
+  captureArea.hidden = false;
+  await video.play();
+  return current === generation;
+}
+
+switchCamera.addEventListener('click', async () => {
+  if (!stream || switchCamera.disabled) return;
+  const current = ++generation;
+  const previousFacing = facing;
+  const previousDevice = stream.getVideoTracks()[0].getSettings().deviceId;
+  const target = facing === 'user' ? 'environment' : 'user';
+  setCaptureReady(false);
+  status.textContent = 'Cambiando de cámara…';
+  releaseStream();
+
+  try {
+    if (!await openCamera({ facingMode: { exact: target } }, target, current)) return;
+    const repeatFront = Boolean(front);
+    front = undefined;
+    updateStep();
+    status.textContent = repeatFront
+      ? 'Cámara cambiada. Repite la toma de frente con este encuadre.'
+      : 'Cámara cambiada. Comprueba que se vean la cabeza y los pies.';
+  } catch {
+    if (current !== generation) return;
+    releaseStream();
+    try {
+      const previous = previousDevice ? { deviceId: { exact: previousDevice } }
+        : { facingMode: { ideal: previousFacing } };
+      if (!await openCamera(previous, previousFacing, current)) return;
+      status.textContent = 'No se pudo cambiar de cámara. Puedes seguir con la cámara anterior.';
+    } catch {
+      if (current !== generation) return;
+      stopCamera();
+      status.textContent = 'No se pudo recuperar la cámara. Actívala de nuevo o usa cinta métrica.';
+    }
+  } finally {
+    if (current === generation) setCaptureReady(Boolean(stream));
+  }
+});
+
+cancelCapture.addEventListener('click', () => {
+  if (cancelCapture.hidden) return;
+  generation++;
+  clearCountdown();
+  setCaptureReady(true);
+  status.textContent = 'Cuenta regresiva cancelada.';
+  capture.focus();
+});
+
 cameraForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!product?.ranges || start.disabled || start.hidden) return;
@@ -267,29 +353,17 @@ cameraForm.addEventListener('submit', async (event) => {
   status.textContent = 'Permite el acceso a la cámara para empezar.';
   let stage = 'camera';
   try {
-    const opened = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'user' }, width: { ideal: 960 }, height: { ideal: 720 } },
-      audio: false,
-    });
-    if (current !== generation) {
-      opened.getTracks().forEach((track) => track.stop());
-      return;
-    }
-    stream = opened;
-    video.srcObject = stream;
-    captureArea.hidden = false;
+    setCaptureReady(false);
+    if (!await openCamera({ facingMode: { ideal: 'user' } }, 'user', current)) return;
     start.hidden = true;
-    capture.disabled = true;
     cameraForm.querySelectorAll('input').forEach((input) => { input.readOnly = true; });
     updateStep();
-    await video.play();
-    if (current !== generation) return;
     stage = 'model';
     status.textContent = 'Cargando el detector de postura…';
     await getDetector();
     if (current !== generation) return;
-    capture.disabled = false;
-    status.textContent = 'Cuando estés listo, pulsa capturar.';
+    setCaptureReady(true);
+    status.textContent = 'Cuando estés lista, pulsa capturar.';
   } catch (error) {
     if (current !== generation) return;
     stopCamera();
@@ -322,18 +396,24 @@ function measureFrame(landmarker, view, heightCm) {
 }
 
 capture.addEventListener('click', async () => {
+  if (!stream || capture.disabled) return;
   const current = generation;
   const view = front ? 'side' : 'front';
   const heightCm = byId('height').valueAsNumber;
-  capture.disabled = true;
+  const seconds = Number(captureDelay.value);
+  setCaptureReady(false);
+  countdown.hidden = cancelCapture.hidden = seconds === 0;
 
   try {
-    for (let remaining = 3; remaining > 0; remaining--) {
+    for (let remaining = seconds; remaining > 0; remaining--) {
       if (current !== generation) return;
+      countdown.textContent = remaining;
       status.textContent = 'Captura en ' + remaining + '…';
       await delay(1000);
     }
 
+    if (current !== generation) return;
+    clearCountdown();
     const landmarker = await getDetector();
     const samples = [];
     for (let i = 0; i < 3; i++) {
@@ -368,7 +448,10 @@ capture.addEventListener('click', async () => {
     if (current !== generation) return;
     status.textContent = error.message;
   } finally {
-    if (current === generation) capture.disabled = false;
+    if (current === generation) {
+      clearCountdown();
+      setCaptureReady(true);
+    }
   }
 });
 

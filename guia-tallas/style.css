@@ -24,8 +24,13 @@ button:disabled { opacity: .65; cursor: default; }
 label { display: block; margin: 12px 0 6px; font-weight: 600; }
 input, select { display: block; width: min(100%, 230px); padding: 10px; min-height: 44px; border: 1px solid #a49e8d; border-radius: 8px; background: white; }
 #manual-form button, #capture-area { margin-top: 18px; }
-.preview { background: #292923; border-radius: 10px; margin: 10px 0; overflow: hidden; text-align: center; }
+.preview { position: relative; background: #292923; border-radius: 10px; margin: 10px 0; overflow: hidden; text-align: center; }
 video { display: block; width: 100%; max-height: 52vh; object-fit: contain; }
+.countdown {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  padding: .2em .45em; border-radius: .25em; background: #26251fe6; color: #fff;
+  font-size: clamp(2.5rem, 10vw, 5rem); line-height: 1; font-weight: 700;
+}
 .hint { color: #56554b; font-size: .93rem; }
 .status:empty { display: none; }
 .status { font-weight: 600; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Encuentra tu talla | Ñukawa Studio</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main>
@@ -32,9 +32,21 @@
         <div id="capture-area" hidden>
           <h2 id="step">Primera toma · De frente</h2>
           <p id="pose-help"></p>
-          <div class="preview"><video id="camera" muted playsinline></video></div>
+          <div class="preview">
+            <video id="camera" muted playsinline></video>
+            <span id="countdown" class="countdown" aria-hidden="true" hidden></span>
+          </div>
+          <label for="capture-delay">Temporizador de cada toma</label>
+          <select id="capture-delay" aria-describedby="capture-delay-help">
+            <option value="0">Captura inmediata</option>
+            <option value="3" selected>3 segundos</option>
+            <option value="10">10 segundos</option>
+          </select>
+          <p class="hint" id="capture-delay-help">Si estás sola, elige 10 segundos para alejarte y colocarte. Si alguien te ayuda, puede usar la cámara trasera y capturar al instante.</p>
           <div class="actions">
             <button class="primary" id="capture" type="button">Capturar de frente</button>
+            <button id="switch-camera" type="button" disabled>Usar cámara trasera</button>
+            <button id="cancel-capture" type="button" hidden>Cancelar cuenta regresiva</button>
             <button id="stop" type="button">Cerrar cámara</button>
           </div>
         </div>
@@ -66,6 +78,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </body>
 </html>
