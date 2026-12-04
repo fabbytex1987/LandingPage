@@ -16,7 +16,7 @@ const unique = (items) => new Set(items).size === items.length;
 function readSizeRange(product, row, key) {
   const value = row.values?.[key];
   if (product.tableType === 'body') {
-    if (!positive(value?.min) || !positive(value?.max) || value.min > value.max) {
+    if (!Number.isFinite(value?.min) || value.min < 0 || !positive(value?.max) || value.min > value.max) {
       throw new Error('Rango corporal inválido (' + row.size + ', ' + key + ')');
     }
     return value;
@@ -46,7 +46,7 @@ export function prepareProduct(product) {
     throw new Error('La tabla debe tener tallas únicas y ordenadas');
   }
   if (product.status === 'ready' && !validText(product.source?.file)) {
-    throw new Error('Falta identificar el PDF de origen');
+    throw new Error('Falta identificar la tabla de origen');
   }
   if (product.colors !== undefined &&
       (!Array.isArray(product.colors) || !product.colors.every(validText) || !unique(product.colors))) {
@@ -79,7 +79,10 @@ export function readCatalog(data) {
     products: data.products.map((item) => {
       const productPage = /^\.\.\/productos\/[a-z0-9-]+\.html$/.test(item.productPage ?? '') ? item.productPage : null;
       try {
-        return { ...prepareProduct(item), productPage };
+        const table = item.tableId && Object.hasOwn(data.tables ?? {}, item.tableId)
+          ? data.tables[item.tableId] : null;
+        if (item.tableId && !table) throw new Error('Tabla de referencia no encontrada');
+        return { ...prepareProduct({ ...table, ...item }), productPage };
       } catch (error) {
         return { id: item.id, name: item.name, status: 'pending', configError: error.message, productPage };
       }

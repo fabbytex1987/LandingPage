@@ -26,7 +26,7 @@
       <form id="camera-form">
         <label for="height">Tu estatura en centímetros</label>
         <input id="height" name="height" type="number" min="120" max="220" step="0.1" inputmode="decimal" placeholder="Ej. 165" required>
-        <p class="hint">Coloca el dispositivo fijo y nivelado. Deja espacio para que se vean tu cabeza y tus pies. Usa ropa que siga el contorno del cuerpo.</p>
+        <p class="hint">Apoya el celular a la altura de la cintura, nivelado y en modo normal (1×). En ambas tomas deja margen por encima de tu cabeza y por debajo de tus pies. Usa ropa que siga el contorno del cuerpo.</p>
         <div id="camera-extra"></div>
         <button class="primary" type="submit" id="start">Activar cámara</button>
         <div id="capture-area" hidden>
@@ -64,6 +64,7 @@
         <div id="comparison" hidden></div>
         <form id="verify-form" hidden>
           <h3>Confirma con cinta</h3>
+          <p class="hint" id="verify-hint" hidden>Ingresa tus tres medidas con cinta para comparar con la cámara y recalcular la talla.</p>
           <div id="verify-fields"></div>
           <button type="submit">Actualizar mi talla</button>
         </form>
@@ -78,6 +79,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>

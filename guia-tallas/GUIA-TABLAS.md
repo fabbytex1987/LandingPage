@@ -40,12 +40,41 @@ La cámara estima busto, cintura y cadera. Para otras medidas, el formulario
 solicita cinta. Una tabla de prenda terminada se convierte a rangos
 corporales restando la holgura máxima y mínima a cada valor, respectivamente.
 
-La tabla Flowers original se conserva como piloto porque todavía no está
-confirmado si corresponde a la ficha larga, a la corta o a otra variante.
-Las cuatro fichas comerciales están preparadas con sus propios identificadores
-y se habilitan al cargar y revisar la tabla que corresponde a cada una.
-El botón de WhatsApp aparece con una tabla lista y una talla resuelta. Abre
-un mensaje que la clienta revisa antes de enviarlo.
+## Tabla compartida de los tres abrigos
+
+El abrigo Flowers largo, el abrigo con botones y el abrigo sherpa
+texturizado apuntan a `tables.abrigos-tres-modelos` mediante `tableId`.
+La guía elige automáticamente la tabla según la prenda. La chaqueta
+corta queda pendiente hasta recibir su tabla propia.
+
+La tabla original se transcribió de la captura de la página 7 del patrón.
+Todos los valores son medidas corporales en centímetros. La numeración
+32–54 pertenece al patrón. Cualquier equivalencia comercial XS–XXL debe
+confirmarse con el taller.
+
+| Original | Español | Uso |
+| --- | --- | --- |
+| Größe | Talla del patrón | Resultado |
+| Brustumfang | Contorno de busto | Referencia principal |
+| Taillenumfang | Contorno de cintura | Comprobación del ajuste |
+| Hüftumfang | Contorno de cadera | Comprobación del ajuste |
+| Bauchumfang | Contorno de abdomen | Referencia de confección |
+| Oberarmumfang | Contorno de la parte alta del brazo | Referencia de confección |
+| Schulterbreite | Ancho de hombros | Valor nominal y rango de confección |
+| Oberschenkelumfang | Contorno de muslo | Referencia de confección |
+| Innenbeinlänge | Largo de entrepierna | Referencia de confección |
+
+El busto marca la talla inicial. Si cintura o cadera exceden su límite, la
+guía busca la primera talla que cubra los tres contornos. En un límite
+compartido se toma la primera talla que cubre las medidas. El `0` de algunos
+rangos de la talla 32 indica que el patrón no fija un mínimo.
+
+Los ajustes de largo por estatura se conservan como referencia de confección.
+La estatura ingresada en la guía sirve para escalar las imágenes. La
+recomendación se calcula con los contornos. Para la primera prueba, usar
+las dos tomas desde el mismo lugar y comparar los tres contornos con cinta.
+El botón de WhatsApp usa la talla del patrón y solicita al taller que
+confirme el ajuste y la talla comercial disponible.
 
 ## Preparación para la tienda
 

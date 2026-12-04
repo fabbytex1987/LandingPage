@@ -46,7 +46,7 @@ function torsoWidth(mask, width, height, x, y) {
   return median(widths);
 }
 
-export function measureView(mask, width, height, points, view, heightCm, keys = regions.map(({ key }) => key)) {
+export function measureFrameView(mask, width, height, points, view, heightCm, keys = regions.map(({ key }) => key)) {
   if (!points?.length) throw new Error('Ponte dentro del encuadre para que podamos detectar tu cuerpo.');
   const bounds = silhouetteBounds(mask, width, height);
   const bodyHeight = bounds.bottom - bounds.top + 1;
@@ -82,11 +82,16 @@ export function measureView(mask, width, height, points, view, heightCm, keys = 
   }
 
   const scale = heightCm / bodyHeight;
-  return Object.fromEntries(regions.filter(({ key }) => keys.includes(key)).map(({ key, position }) => {
+  const widths = Object.fromEntries(regions.filter(({ key }) => keys.includes(key)).map(({ key, position }) => {
     const x = (shoulder.x + (hip.x - shoulder.x) * position) * width;
     const y = shoulder.y * height + torsoHeight * position;
     return [key, torsoWidth(mask, width, height, x, y) * scale];
   }));
+  return { widths, bodyHeightRatio: bodyHeight / height };
+}
+
+export function measureView(...args) {
+  return measureFrameView(...args).widths;
 }
 
 export function estimateGirths(front, side, keys = regions.map(({ key }) => key)) {

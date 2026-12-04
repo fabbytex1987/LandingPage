@@ -3,128 +3,9 @@
   "whatsapp": "593968604535",
   "products": [
     {
-      "id": "flowers-piloto",
-      "name": "Abrigo Flowers · tabla piloto",
-      "status": "pilot",
-      "tableType": "body",
-      "unit": "cm",
-      "measures": [
-        "bust",
-        "waist",
-        "hip"
-      ],
-      "source": {
-        "file": "size_chart.json (tabla piloto original)"
-      },
-      "sizes": [
-        {
-          "size": "XS",
-          "values": {
-            "bust": {
-              "min": 78,
-              "max": 84
-            },
-            "waist": {
-              "min": 60,
-              "max": 66
-            },
-            "hip": {
-              "min": 82,
-              "max": 88
-            }
-          }
-        },
-        {
-          "size": "S",
-          "values": {
-            "bust": {
-              "min": 85,
-              "max": 90
-            },
-            "waist": {
-              "min": 67,
-              "max": 72
-            },
-            "hip": {
-              "min": 89,
-              "max": 96
-            }
-          }
-        },
-        {
-          "size": "M",
-          "values": {
-            "bust": {
-              "min": 91,
-              "max": 96
-            },
-            "waist": {
-              "min": 73,
-              "max": 78
-            },
-            "hip": {
-              "min": 97,
-              "max": 104
-            }
-          }
-        },
-        {
-          "size": "L",
-          "values": {
-            "bust": {
-              "min": 97,
-              "max": 104
-            },
-            "waist": {
-              "min": 79,
-              "max": 86
-            },
-            "hip": {
-              "min": 105,
-              "max": 112
-            }
-          }
-        },
-        {
-          "size": "XL",
-          "values": {
-            "bust": {
-              "min": 105,
-              "max": 112
-            },
-            "waist": {
-              "min": 87,
-              "max": 94
-            },
-            "hip": {
-              "min": 113,
-              "max": 120
-            }
-          }
-        },
-        {
-          "size": "XXL",
-          "values": {
-            "bust": {
-              "min": 113,
-              "max": 120
-            },
-            "waist": {
-              "min": 95,
-              "max": 102
-            },
-            "hip": {
-              "min": 121,
-              "max": 128
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "abrigo-flowers",
       "name": "Abrigo Flowers largo 3/4",
-      "status": "pending",
+      "status": "ready",
       "productPage": "../productos/abrigo.html",
       "colors": [
         "Beige",
@@ -134,7 +15,8 @@
         "Verde Militar",
         "Azul Marino",
         "Palo de Rosa"
-      ]
+      ],
+      "tableId": "abrigos-tres-modelos"
     },
     {
       "id": "jacket-flowers",
@@ -151,7 +33,7 @@
     {
       "id": "abrigo-botones",
       "name": "Abrigo con botones",
-      "status": "pending",
+      "status": "ready",
       "productPage": "../productos/botones.html",
       "colors": [
         "Azul Marino",
@@ -163,16 +45,492 @@
         "Negro",
         "Verde Militar",
         "Vino"
-      ]
+      ],
+      "tableId": "abrigos-tres-modelos"
     },
     {
       "id": "abrigo-sherpa",
       "name": "Abrigo sherpa texturizado",
-      "status": "pending",
+      "status": "ready",
       "productPage": "../productos/abrigo-sherpa.html",
       "colors": [
         "Beige"
+      ],
+      "tableId": "abrigos-tres-modelos"
+    }
+  ],
+  "tables": {
+    "abrigos-tres-modelos": {
+      "tableType": "body",
+      "unit": "cm",
+      "measures": [
+        "bust",
+        "waist",
+        "hip"
+      ],
+      "sizeSystem": "patrón",
+      "source": {
+        "file": "Tabla corporal original del patrón de los tres abrigos"
+      },
+      "cameraMargin": 3,
+      "ajusteEstatura": {
+        "estaturaBaseCm": [
+          160,
+          169
+        ],
+        "correcciones": [
+          {
+            "estaturaCm": [
+              140,
+              155
+            ],
+            "correccionCm": [
+              -5,
+              -3
+            ]
+          },
+          {
+            "estaturaCm": [
+              170,
+              180
+            ],
+            "correccionCm": [
+              4,
+              8
+            ]
+          },
+          {
+            "estaturaCm": [
+              180,
+              190
+            ],
+            "correccionCm": [
+              9,
+              15
+            ]
+          },
+          {
+            "estaturaCm": [
+              190,
+              200
+            ],
+            "correccionCm": [
+              15,
+              20
+            ]
+          }
+        ]
+      },
+      "sizes": [
+        {
+          "size": "32",
+          "values": {
+            "bust": {
+              "min": 0,
+              "max": 85
+            },
+            "waist": {
+              "min": 0,
+              "max": 77
+            },
+            "hip": {
+              "min": 0,
+              "max": 89.5
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 29,
+            "anchoHombros": 34.5,
+            "rangoHombros": [
+              0,
+              35
+            ],
+            "contornoAbdomen": [
+              0,
+              81
+            ],
+            "contornoMuslo": [
+              0,
+              50
+            ],
+            "largoEntrepierna": 77.3
+          }
+        },
+        {
+          "size": "34",
+          "values": {
+            "bust": {
+              "min": 85,
+              "max": 88
+            },
+            "waist": {
+              "min": 77,
+              "max": 79
+            },
+            "hip": {
+              "min": 89.5,
+              "max": 92.5
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 29.5,
+            "anchoHombros": 35.8,
+            "rangoHombros": [
+              35,
+              36.3
+            ],
+            "contornoAbdomen": [
+              81,
+              84
+            ],
+            "contornoMuslo": [
+              51,
+              53
+            ],
+            "largoEntrepierna": 78
+          }
+        },
+        {
+          "size": "36",
+          "values": {
+            "bust": {
+              "min": 88,
+              "max": 91
+            },
+            "waist": {
+              "min": 79,
+              "max": 82.3
+            },
+            "hip": {
+              "min": 92.5,
+              "max": 96
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 30,
+            "anchoHombros": 36.8,
+            "rangoHombros": [
+              36.3,
+              37.3
+            ],
+            "contornoAbdomen": [
+              84,
+              87
+            ],
+            "contornoMuslo": [
+              53,
+              55
+            ],
+            "largoEntrepierna": 78.8
+          }
+        },
+        {
+          "size": "38",
+          "values": {
+            "bust": {
+              "min": 91,
+              "max": 97
+            },
+            "waist": {
+              "min": 82.3,
+              "max": 86
+            },
+            "hip": {
+              "min": 96,
+              "max": 100.5
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 30.5,
+            "anchoHombros": 37.8,
+            "rangoHombros": [
+              37.3,
+              38.2
+            ],
+            "contornoAbdomen": [
+              87,
+              91
+            ],
+            "contornoMuslo": [
+              56,
+              57
+            ],
+            "largoEntrepierna": 79.5
+          }
+        },
+        {
+          "size": "40",
+          "values": {
+            "bust": {
+              "min": 97,
+              "max": 100
+            },
+            "waist": {
+              "min": 86,
+              "max": 89.5
+            },
+            "hip": {
+              "min": 100.5,
+              "max": 105
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 31,
+            "anchoHombros": 38.6,
+            "rangoHombros": [
+              38.2,
+              39.2
+            ],
+            "contornoAbdomen": [
+              91,
+              95
+            ],
+            "contornoMuslo": [
+              58,
+              59
+            ],
+            "largoEntrepierna": 80.1
+          }
+        },
+        {
+          "size": "42",
+          "values": {
+            "bust": {
+              "min": 100,
+              "max": 108.5
+            },
+            "waist": {
+              "min": 89.5,
+              "max": 93.5
+            },
+            "hip": {
+              "min": 105,
+              "max": 110
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 31.8,
+            "anchoHombros": 39.7,
+            "rangoHombros": [
+              39.2,
+              40
+            ],
+            "contornoAbdomen": [
+              95,
+              99
+            ],
+            "contornoMuslo": [
+              60,
+              61
+            ],
+            "largoEntrepierna": 80.6
+          }
+        },
+        {
+          "size": "44",
+          "values": {
+            "bust": {
+              "min": 108.5,
+              "max": 115
+            },
+            "waist": {
+              "min": 93.5,
+              "max": 97.8
+            },
+            "hip": {
+              "min": 110,
+              "max": 114.3
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 32.5,
+            "anchoHombros": 40.4,
+            "rangoHombros": [
+              40,
+              41.5
+            ],
+            "contornoAbdomen": [
+              99,
+              103.4
+            ],
+            "contornoMuslo": [
+              62,
+              63
+            ],
+            "largoEntrepierna": 81.2
+          }
+        },
+        {
+          "size": "46",
+          "values": {
+            "bust": {
+              "min": 115,
+              "max": 117
+            },
+            "waist": {
+              "min": 97.8,
+              "max": 104.8
+            },
+            "hip": {
+              "min": 114.3,
+              "max": 123
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 33,
+            "anchoHombros": 42,
+            "rangoHombros": [
+              41.5,
+              43
+            ],
+            "contornoAbdomen": [
+              103.4,
+              111
+            ],
+            "contornoMuslo": [
+              64,
+              65
+            ],
+            "largoEntrepierna": 81.8
+          }
+        },
+        {
+          "size": "48",
+          "values": {
+            "bust": {
+              "min": 117,
+              "max": 125
+            },
+            "waist": {
+              "min": 104.8,
+              "max": 112.5
+            },
+            "hip": {
+              "min": 123,
+              "max": 132
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 33.5,
+            "anchoHombros": 43.5,
+            "rangoHombros": [
+              43,
+              44.2
+            ],
+            "contornoAbdomen": [
+              111,
+              119
+            ],
+            "contornoMuslo": [
+              66,
+              67
+            ],
+            "largoEntrepierna": 82.4
+          }
+        },
+        {
+          "size": "50",
+          "values": {
+            "bust": {
+              "min": 125,
+              "max": 130
+            },
+            "waist": {
+              "min": 112.5,
+              "max": 118
+            },
+            "hip": {
+              "min": 132,
+              "max": 139
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 34.5,
+            "anchoHombros": 44.7,
+            "rangoHombros": [
+              44.2,
+              45.6
+            ],
+            "contornoAbdomen": [
+              119,
+              124
+            ],
+            "contornoMuslo": [
+              68,
+              69
+            ],
+            "largoEntrepierna": 83
+          }
+        },
+        {
+          "size": "52",
+          "values": {
+            "bust": {
+              "min": 130,
+              "max": 138
+            },
+            "waist": {
+              "min": 118,
+              "max": 125
+            },
+            "hip": {
+              "min": 139,
+              "max": 146.5
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 35,
+            "anchoHombros": 46.1,
+            "rangoHombros": [
+              45.6,
+              47
+            ],
+            "contornoAbdomen": [
+              124,
+              131
+            ],
+            "contornoMuslo": [
+              70,
+              74
+            ],
+            "largoEntrepierna": 84.1
+          }
+        },
+        {
+          "size": "54",
+          "values": {
+            "bust": {
+              "min": 138,
+              "max": 146.5
+            },
+            "waist": {
+              "min": 125,
+              "max": 133
+            },
+            "hip": {
+              "min": 146.5,
+              "max": 155
+            }
+          },
+          "referencia": {
+            "contornoBrazo": 35.6,
+            "anchoHombros": 47.6,
+            "rangoHombros": [
+              47,
+              53
+            ],
+            "contornoAbdomen": [
+              131,
+              139
+            ],
+            "contornoMuslo": [
+              75,
+              80
+            ],
+            "largoEntrepierna": 84.8
+          }
+        }
       ]
     }
-  ]
+  }
 }
