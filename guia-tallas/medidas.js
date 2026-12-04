@@ -1,7 +1,7 @@
 const regions = [
-  { key: 'bust', label: 'busto', position: 0.28 },
-  { key: 'waist', label: 'cintura', position: 0.72 },
-  { key: 'hip', label: 'cadera', position: 1.05 },
+  { key: 'bust', position: 0.28 },
+  { key: 'waist', position: 0.72 },
+  { key: 'hip', position: 1.05 },
 ];
 
 export function median(values) {
@@ -29,10 +29,37 @@ function silhouetteBounds(mask, width, height) {
   return { top, bottom, left, right };
 }
 
-function torsoWidth(mask, width, height, x, y) {
+const visible = (point) => point && point.visibility >= 0.55;
+
+function armSegments(points, view, width, height) {
+  const arms = [[11, 13, 15], [12, 14, 16]].map((indices) =>
+    indices.map((index) => points[index]));
+  const complete = arms.filter((arm) => arm.every(visible));
+
+  if (view === 'front' ? complete.length !== 2 : !complete.length) {
+    throw new Error('Necesitamos ver el hombro, el codo y la muñeca. Vuelve a colocar los brazos según la indicación.');
+  }
+
+  return complete.flatMap(([shoulder, elbow, wrist]) => [[shoulder, elbow], [elbow, wrist]])
+    .map((segment) => segment.map((point) => ({ x: point.x * width, y: point.y * height })));
+}
+
+function armOverlapsRow(arms, row, left, right, clearance) {
+  return arms.some(([a, b]) => {
+    if (row < Math.min(a.y, b.y) || row > Math.max(a.y, b.y)) return false;
+    if (a.y === b.y) return Math.max(a.x, b.x) >= left && Math.min(a.x, b.x) <= right;
+    const x = a.x + (b.x - a.x) * (row - a.y) / (b.y - a.y);
+    return x >= left - clearance && x <= right + clearance;
+  });
+}
+
+function torsoWidth(mask, width, height, x, y, arms, bodyHeight, view) {
   const widths = [];
+  const step = Math.max(1, Math.round(bodyHeight * 0.003));
+  const clearance = Math.max(1, bodyHeight * 0.006);
+  let blockedRows = 0;
   for (let offset = -2; offset <= 2; offset++) {
-    const row = Math.round(y) + offset;
+    const row = Math.round(y) + offset * step;
     const center = Math.round(x);
     if (row < 0 || row >= height || center < 0 || center >= width) continue;
     const start = row * width;
@@ -40,9 +67,20 @@ function torsoWidth(mask, width, height, x, y) {
     let left = center, right = center;
     while (left > 0 && mask[start + left - 1] >= 0.5) left--;
     while (right < width - 1 && mask[start + right + 1] >= 0.5) right++;
+    if (armOverlapsRow(arms, row, left, right, clearance)) {
+      blockedRows++;
+      continue;
+    }
     widths.push(right - left + 1);
   }
-  if (widths.length < 3) throw new Error('No pudimos distinguir el torso. Separa un poco los brazos y repite.');
+  if (widths.length < 4) {
+    if (blockedRows) {
+      throw new Error(view === 'front'
+        ? 'Separa más los brazos a los lados hasta que se vea espacio entre los brazos y el torso. Repite de frente.'
+        : 'De perfil, extiende los brazos hacia delante a la altura de los hombros para dejar el costado libre.');
+    }
+    throw new Error('No pudimos distinguir el torso. Busca buena luz y vuelve a tomar la foto.');
+  }
   return median(widths);
 }
 
@@ -55,7 +93,6 @@ export function measureFrameView(mask, width, height, points, view, heightCm, ke
     throw new Error('Encuadra todo tu cuerpo, de cabeza a pies, con un margen alrededor.');
   }
 
-  const visible = (point) => point && point.visibility >= 0.55;
   const shoulders = [points[11], points[12]];
   const hips = [points[23], points[24]];
   const ankles = [points[27], points[28]];
@@ -81,11 +118,12 @@ export function measureFrameView(mask, width, height, points, view, heightCm, ke
     throw new Error('Mantén el cuerpo erguido y la cámara nivelada.');
   }
 
+  const arms = armSegments(points, view, width, height);
   const scale = heightCm / bodyHeight;
   const widths = Object.fromEntries(regions.filter(({ key }) => keys.includes(key)).map(({ key, position }) => {
     const x = (shoulder.x + (hip.x - shoulder.x) * position) * width;
     const y = shoulder.y * height + torsoHeight * position;
-    return [key, torsoWidth(mask, width, height, x, y) * scale];
+    return [key, torsoWidth(mask, width, height, x, y, arms, bodyHeight, view) * scale];
   }));
   return { widths, bodyHeightRatio: bodyHeight / height };
 }

@@ -1,4 +1,4 @@
-import { estimateGirths, measureFrameView, median } from './medidas.js?v=3';
+import { estimateGirths, measureFrameView, median } from './medidas.js?v=5';
 import { definitions, readCatalog, recommendSize } from './catalogo.js?v=3';
 
 const byId = (id) => document.getElementById(id);
@@ -263,8 +263,8 @@ function stopCamera() {
 function updateStep() {
   byId('step').textContent = front ? 'Segunda toma · De perfil' : 'Primera toma · De frente';
   byId('pose-help').textContent = front
-    ? 'Gira un cuarto de vuelta sin cambiar de sitio y deja el torso visible.'
-    : 'Mira hacia la cámara, ponte de pie y separa un poco los brazos del torso.';
+    ? 'Gira un cuarto de vuelta en el mismo sitio y extiende los brazos hacia delante a la altura de los hombros.'
+    : 'Mira a la cámara y separa los brazos hacia los lados hasta que se vea espacio entre ellos y tu torso.';
   capture.textContent = front ? 'Capturar de perfil' : 'Capturar de frente';
 }
 
