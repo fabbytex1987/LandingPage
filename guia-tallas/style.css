@@ -49,3 +49,11 @@ dd { margin: 2px 0 0; font-weight: 650; }
 table { width: 100%; border-collapse: collapse; background: #fffdf8; }
 caption, th, td { padding: 8px; text-align: left; }
 th, td { border-bottom: 1px solid #dcd7cb; }
+
+.live-guide {
+  min-height: 1.6em;
+  margin: .5rem 0;
+  color: #6b381e;
+  font-weight: 650;
+}
+.live-guide[data-ready="true"] { color: #31522d; }

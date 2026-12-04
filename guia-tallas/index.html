@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Encuentra tu talla | Ñukawa Studio</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main>
@@ -36,6 +36,7 @@
             <video id="camera" muted playsinline></video>
             <span id="countdown" class="countdown" aria-hidden="true" hidden></span>
           </div>
+          <p id="live-guide" class="live-guide" role="status" aria-atomic="true"></p>
           <label for="capture-delay">Temporizador de cada toma</label>
           <select id="capture-delay" aria-describedby="capture-delay-help">
             <option value="0">Captura inmediata</option>
@@ -79,6 +80,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

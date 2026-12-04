@@ -1,4 +1,4 @@
-import { estimateGirths, measureFrameView, median } from './medidas.js?v=5';
+import { estimateGirths, measureFrameView, stableCapture } from './medidas.js?v=6';
 import { definitions, readCatalog, recommendSize } from './catalogo.js?v=3';
 
 const byId = (id) => document.getElementById(id);
@@ -13,6 +13,7 @@ const captureDelay = byId('capture-delay');
 const cancelCapture = byId('cancel-capture');
 const countdown = byId('countdown');
 const status = byId('status');
+const liveGuide = byId('live-guide');
 const result = byId('result');
 const productSelect = byId('product');
 const colorSelect = byId('color');
@@ -33,6 +34,7 @@ let stream;
 let facing = 'user';
 let front;
 let generation = 0;
+let guidanceTimer;
 
 function measureFields(container, keys, prefix) {
   container.replaceChildren(...keys.map((key) => {
@@ -159,7 +161,7 @@ function showComparison(rows) {
 }
 
 function updateOrder() {
-  const { recommendation, cameraCoat } = assessment ?? {};
+  const { recommendation, cameraCoat, nearbySizes } = assessment ?? {};
   const hasSize = recommendation?.kind === 'size';
   const outsideRange = cameraCoat && ['above', 'below'].includes(recommendation.kind);
   const ready = product?.status === 'ready' && catalog.whatsapp &&
@@ -175,8 +177,11 @@ function updateOrder() {
   if (outsideRange) {
     message += 'La estimación por cámara quedó fuera de la tabla. ¿Me ayudan a elegir una talla?';
   } else if (product.sizeSystem === 'patrón') {
-    message += (cameraCoat ? 'La cámara estimó la talla ' : 'La guía me sugirió la talla ') +
-      recommendation.size + ' del patrón. ¿Me ayudan a confirmar el ajuste y la talla comercial disponible?';
+    message += nearbySizes?.length
+      ? 'La cámara estimó entre las tallas ' + nearbySizes.join(' y ') + ' del patrón. '
+      : (cameraCoat ? 'La cámara estimó la talla ' : 'La guía me sugirió la talla ') +
+        recommendation.size + ' del patrón. ';
+    message += '¿Me ayudan a confirmar el ajuste y la talla comercial disponible?';
   } else {
     message += 'Me interesa la talla ' + recommendation.size + '. ¿Me confirmas disponibilidad y entrega?';
   }
@@ -186,7 +191,11 @@ function updateOrder() {
 function showResult(measurements, estimated) {
   const recommendation = recommendSize(product, measurements, estimated);
   const cameraCoat = product.sizeSystem === 'patrón' && estimated.length > 0;
-  assessment = { measurements, estimated, recommendation, cameraCoat };
+  const candidates = recommendation.alternatives ?? [];
+  const firstCandidate = product.ranges.indexOf(candidates[0]);
+  const nearbySizes = cameraCoat && candidates.length === 2 &&
+    product.ranges[firstCandidate + 1] === candidates[1] ? candidates.map(({ size }) => size) : [];
+  assessment = { measurements, estimated, recommendation, cameraCoat, nearbySizes };
   let title;
   let detail;
   if (recommendation.kind === 'above') {
@@ -199,7 +208,8 @@ function showResult(measurements, estimated) {
     status.textContent = 'Completa todas las medidas para consultar tu talla.';
     return;
   } else {
-    title = (estimated.length ? 'Talla estimada ' : 'Talla sugerida ') + recommendation.size;
+    title = nearbySizes.length ? 'Entre las tallas ' + nearbySizes.join(' y ')
+      : (estimated.length ? 'Talla estimada ' : 'Talla sugerida ') + recommendation.size;
     detail = 'Medida que determina la talla: ' + names(recommendation.keys) + '.';
     if (product.sizeSystem === 'patrón') detail += ' Numeración del patrón. Confirma la talla comercial con la tienda.';
     if (recommendation.room.length) detail += ' Quedaría más holgada en ' + names(recommendation.room) + '.';
@@ -236,7 +246,15 @@ function releaseStream() {
   video.srcObject = null;
 }
 
+function showGuidance(message, ready = false) {
+  if (liveGuide.textContent !== message) liveGuide.textContent = message;
+  liveGuide.dataset.ready = String(ready);
+}
+
 function setCaptureReady(ready) {
+  clearTimeout(guidanceTimer);
+  showGuidance('');
+  if (ready && stream) guideCapture(generation);
   capture.disabled = !ready;
   switchCamera.disabled = !ready;
   captureDelay.disabled = !ready;
@@ -386,7 +404,7 @@ cameraForm.addEventListener('submit', async (event) => {
     await getDetector();
     if (current !== generation) return;
     setCaptureReady(true);
-    status.textContent = 'Cuando estés lista, pulsa capturar.';
+    status.textContent = '';
   } catch (error) {
     if (current !== generation) return;
     stopCamera();
@@ -398,9 +416,9 @@ cameraForm.addEventListener('submit', async (event) => {
   }
 });
 
-function measureFrame(landmarker, view, heightCm) {
-  if (!video.videoWidth || !video.videoHeight) throw new Error('La cámara todavía no muestra imagen.');
-  const scale = Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight));
+function measureFrame(landmarker, view, heightCm, maxDimension = 720) {
+  if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) throw new Error('La cámara todavía no muestra imagen.');
+  const scale = Math.min(1, maxDimension / Math.max(video.videoWidth, video.videoHeight));
   const width = Math.round(video.videoWidth * scale);
   const height = Math.round(video.videoHeight * scale);
   canvas.width = width;
@@ -418,6 +436,58 @@ function measureFrame(landmarker, view, heightCm) {
   }
 }
 
+function guideCapture(current) {
+  let lastTime = -1;
+  const tick = async () => {
+    if (current !== generation || !stream || capture.disabled) return;
+    if (!document.hidden && video.currentTime !== lastTime) {
+      lastTime = video.currentTime;
+      try {
+        const landmarker = await getDetector();
+        if (current !== generation || capture.disabled) return;
+        measureFrame(landmarker, front ? 'side' : 'front', byId('height').valueAsNumber, 480);
+        showGuidance('Encuadre y postura listos. Mantén la posición.', true);
+      } catch (error) {
+        if (current === generation && !capture.disabled) showGuidance(error.message);
+      }
+    }
+    if (current === generation && !capture.disabled) guidanceTimer = setTimeout(tick, 650);
+  };
+  guidanceTimer = setTimeout(tick, 0);
+}
+
+async function captureStableView(landmarker, view, heightCm, keys, current) {
+  const samples = [];
+  const deadline = performance.now() + 10000;
+  let lastTime = -1;
+  let lastError = 'Mantén la posición unos segundos y vuelve a intentar.';
+  while (performance.now() < deadline) {
+    if (current !== generation) return null;
+    if (video.currentTime !== lastTime) {
+      lastTime = video.currentTime;
+      try {
+        samples.push(measureFrame(landmarker, view, heightCm));
+        if (samples.length > 5) samples.shift();
+        if (samples.length === 5) {
+          const stable = stableCapture(samples, keys);
+          if (stable) return stable;
+        }
+        lastError = 'La postura todavía se mueve. Mantente quieta y vuelve a intentar.';
+        showGuidance('Mantén la postura. Buscando fotogramas estables…', true);
+      } catch (error) {
+        samples.length = 0;
+        lastError = error.message;
+        showGuidance(lastError);
+      }
+    }
+    await delay(280);
+  }
+  if (current !== generation) return null;
+  const stable = stableCapture(samples, keys);
+  if (!stable) throw new Error(lastError);
+  return stable;
+}
+
 capture.addEventListener('click', async () => {
   if (!stream || capture.disabled) return;
   const current = generation;
@@ -431,37 +501,25 @@ capture.addEventListener('click', async () => {
     for (let remaining = seconds; remaining > 0; remaining--) {
       if (current !== generation) return;
       countdown.textContent = remaining;
-      status.textContent = 'Captura en ' + remaining + '…';
+      showGuidance('Captura en ' + remaining + '…');
       await delay(1000);
     }
 
     if (current !== generation) return;
     clearCountdown();
+    status.textContent = '';
     const landmarker = await getDetector();
-    const samples = [];
-    for (let i = 0; i < 3; i++) {
-      if (current !== generation) return;
-      status.textContent = 'Mantén la posición…';
-      samples.push(measureFrame(landmarker, view, heightCm));
-      if (i < 2) await delay(280);
-    }
-    const bodyHeightRatio = median(samples.map((sample) => sample.bodyHeightRatio));
-    const dimensions = Object.fromEntries(product.measures.filter((key) => definitions[key].camera).map((key) => {
-      const values = samples.map((sample) => sample.widths[key]);
-      const center = median(values);
-      if (Math.max(...values) - Math.min(...values) > center * 0.09) {
-        throw new Error('La toma salió inestable. Mantén la postura y vuelve a intentar.');
-      }
-      return [key, center];
-    }));
+    const estimated = product.measures.filter((key) => definitions[key].camera);
+    const stable = await captureStableView(landmarker, view, heightCm, estimated, current);
+    if (!stable || current !== generation) return;
+    const { dimensions, bodyHeightRatio } = stable;
 
     if (view === 'front') {
-      front = { dimensions, bodyHeightRatio };
+      front = stable;
       updateStep();
       status.textContent = 'Toma frontal lista. Gira para la segunda captura.';
       return;
     }
-    const estimated = product.measures.filter((key) => definitions[key].camera);
     const extra = product.measures.filter((key) => !definitions[key].camera);
     if (Math.abs(bodyHeightRatio / front.bodyHeightRatio - 1) > 0.08) {
       throw new Error('Vuelve al mismo sitio de la primera toma y mantén el celular fijo. Repite la toma de perfil.');

@@ -132,6 +132,31 @@ export function measureView(...args) {
   return measureFrameView(...args).widths;
 }
 
+// Choose the tightest set of three valid frames from a short capture window.
+export function stableCapture(samples, keys) {
+  if (samples.length < 3) return null;
+  let best = null;
+  let lowestDrift = Infinity;
+  for (let i = 0; i < samples.length - 2; i++) {
+    for (let j = i + 1; j < samples.length - 1; j++) {
+      for (let k = j + 1; k < samples.length; k++) {
+        const group = [samples[i], samples[j], samples[k]];
+        const heights = group.map((sample) => sample.bodyHeightRatio);
+        const bodyHeightRatio = median(heights);
+        const heightDrift = (Math.max(...heights) - Math.min(...heights)) / bodyHeightRatio;
+        const widths = keys.map((key) => group.map((sample) => sample.widths[key]));
+        const centers = widths.map(median);
+        const widthDrift = Math.max(...widths.map((values, index) =>
+          (Math.max(...values) - Math.min(...values)) / centers[index]));
+        if (heightDrift > 0.04 || widthDrift > 0.09 || heightDrift + widthDrift >= lowestDrift) continue;
+        lowestDrift = heightDrift + widthDrift;
+        best = { bodyHeightRatio, dimensions: Object.fromEntries(keys.map((key, index) => [key, centers[index]])) };
+      }
+    }
+  }
+  return best;
+}
+
 export function estimateGirths(front, side, keys = regions.map(({ key }) => key)) {
   return Object.fromEntries(keys.map((key) => {
     const a = front[key] / 2;
