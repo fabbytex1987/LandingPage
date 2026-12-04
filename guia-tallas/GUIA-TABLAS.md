@@ -71,10 +71,12 @@ rangos de la talla 32 indica que el patrón no fija un mínimo.
 
 Los ajustes de largo por estatura se conservan como referencia de confección.
 La estatura ingresada en la guía sirve para escalar las imágenes. La
-recomendación se calcula con los contornos. Para la primera prueba, usar
-las dos tomas desde el mismo lugar y comparar los tres contornos con cinta.
-El botón de WhatsApp usa la talla del patrón y solicita al taller que
-confirme el ajuste y la talla comercial disponible.
+recomendación se calcula automáticamente con los contornos de las dos tomas.
+La guía muestra la talla estimada y habilita la consulta por WhatsApp. Si la
+estimación queda cerca de un límite, la clienta puede repetir las tomas o
+seguir a WhatsApp con la talla estimada. Si queda fuera de la tabla, puede
+consultar al taller sin que el mensaje proponga una talla. El taller confirma
+el ajuste y la talla comercial disponible.
 
 ## Preparación para la tienda
 

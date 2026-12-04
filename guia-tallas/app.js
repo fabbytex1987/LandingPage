@@ -16,6 +16,7 @@ const status = byId('status');
 const result = byId('result');
 const productSelect = byId('product');
 const colorSelect = byId('color');
+const retake = byId('retake');
 const verifyForm = byId('verify-form');
 const formatter = new Intl.NumberFormat('es-EC', { maximumFractionDigits: 1 });
 const version = '0.10.21';
@@ -158,9 +159,11 @@ function showComparison(rows) {
 }
 
 function updateOrder() {
-  const { recommendation } = assessment ?? {};
+  const { recommendation, cameraCoat } = assessment ?? {};
+  const hasSize = recommendation?.kind === 'size';
+  const outsideRange = cameraCoat && ['above', 'below'].includes(recommendation.kind);
   const ready = product?.status === 'ready' && catalog.whatsapp &&
-    recommendation?.kind === 'size' && !recommendation.verify.length;
+    (outsideRange || (hasSize && (cameraCoat || !recommendation.verify.length)));
   byId('order').hidden = !ready;
   if (!ready) return;
   const needsColor = Boolean(product.colors?.length);
@@ -168,17 +171,22 @@ function updateOrder() {
   const link = byId('whatsapp');
   link.hidden = needsColor && !colorSelect.value;
   const color = colorSelect.value ? ' en color ' + colorSelect.value : '';
-  const message = product.sizeSystem === 'patrón'
-    ? 'Hola, me interesa el ' + product.name + color + '. La guía me sugirió la talla ' +
-      recommendation.size + ' del patrón. ¿Me ayudan a confirmar el ajuste y la talla comercial disponible?'
-    : 'Hola, quiero el ' + product.name + color + ', talla ' + recommendation.size +
-      '. ¿Me confirmas disponibilidad y entrega?';
+  let message = 'Hola, me interesa el ' + product.name + color + '. ';
+  if (outsideRange) {
+    message += 'La estimación por cámara quedó fuera de la tabla. ¿Me ayudan a elegir una talla?';
+  } else if (product.sizeSystem === 'patrón') {
+    message += (cameraCoat ? 'La cámara estimó la talla ' : 'La guía me sugirió la talla ') +
+      recommendation.size + ' del patrón. ¿Me ayudan a confirmar el ajuste y la talla comercial disponible?';
+  } else {
+    message += 'Me interesa la talla ' + recommendation.size + '. ¿Me confirmas disponibilidad y entrega?';
+  }
   link.href = 'https://wa.me/' + catalog.whatsapp + '?text=' + encodeURIComponent(message);
 }
 
-function showResult(measurements, estimated, cameraBaseline = null) {
+function showResult(measurements, estimated) {
   const recommendation = recommendSize(product, measurements, estimated);
-  assessment = { measurements, estimated, recommendation, cameraBaseline };
+  const cameraCoat = product.sizeSystem === 'patrón' && estimated.length > 0;
+  assessment = { measurements, estimated, recommendation, cameraCoat };
   let title;
   let detail;
   if (recommendation.kind === 'above') {
@@ -196,7 +204,9 @@ function showResult(measurements, estimated, cameraBaseline = null) {
     if (product.sizeSystem === 'patrón') detail += ' Numeración del patrón. Confirma la talla comercial con la tienda.';
     if (recommendation.room.length) detail += ' Quedaría más holgada en ' + names(recommendation.room) + '.';
   }
-  if (recommendation.verify.length) {
+  if (cameraCoat && recommendation.kind === 'size' && recommendation.verify.length) {
+    detail += ' La estimación está cerca de un límite de la tabla. Puedes repetir las tomas o consultar al taller.';
+  } else if (!cameraCoat && recommendation.verify.length) {
     detail += ' Confirma ' + names(recommendation.verify) + ' para resolver la duda de talla.';
   }
   byId('result-title').textContent = title;
@@ -207,17 +217,14 @@ function showResult(measurements, estimated, cameraBaseline = null) {
     const value = document.createElement('dd');
     term.textContent = definitions[key].name;
     value.textContent = formatter.format(measurements[key]) + ' cm' + (estimated.includes(key) ? ' (estimación)' : '');
-    if (cameraBaseline && !estimated.includes(key) && Object.hasOwn(cameraBaseline, key)) {
-      value.textContent += ' con cinta · cámara: ' + formatter.format(cameraBaseline[key]) + ' cm';
-    }
     group.append(term, value);
     return group;
   }));
   showComparison(recommendation.alternatives ?? []);
-  const verifyKeys = product.tableId && estimated.length ? estimated : recommendation.verify;
+  const verifyKeys = cameraCoat ? [] : recommendation.verify;
   measureFields(byId('verify-fields'), verifyKeys, 'verify');
   verifyForm.hidden = !verifyKeys.length;
-  byId('verify-hint').hidden = !(product.tableId && estimated.length);
+  retake.hidden = !estimated.length;
   updateOrder();
   result.hidden = false;
   result.focus();
@@ -280,6 +287,13 @@ byId('stop').addEventListener('click', () => {
   stopCamera();
   status.textContent = 'Cámara cerrada.';
   start.focus();
+});
+retake.addEventListener('click', () => {
+  result.hidden = true;
+  assessment = undefined;
+  status.textContent = '';
+  start.focus();
+  cameraForm.requestSubmit(start);
 });
 window.addEventListener('pagehide', stopCamera);
 
@@ -456,7 +470,7 @@ capture.addEventListener('click', async () => {
     const measurements = { ...measured, ...readMeasurements(cameraForm, extra) };
     stopCamera();
     status.textContent = '';
-    showResult(measurements, estimated, measured);
+    showResult(measurements, estimated);
   } catch (error) {
     if (current !== generation) return;
     status.textContent = error.message;
@@ -477,10 +491,10 @@ manualForm.addEventListener('submit', (event) => {
 
 verifyForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!assessment) return;
-  const verify = product.tableId ? assessment.estimated : assessment.recommendation.verify;
+  if (!assessment || verifyForm.hidden) return;
+  const { verify } = assessment.recommendation;
   const corrected = { ...assessment.measurements, ...readMeasurements(verifyForm, verify) };
-  showResult(corrected, assessment.estimated.filter((key) => !verify.includes(key)), assessment.cameraBaseline);
+  showResult(corrected, assessment.estimated.filter((key) => !verify.includes(key)));
 });
 
 loadCatalog();
