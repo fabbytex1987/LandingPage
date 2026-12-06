@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://www.nukawastudio.com/productos/abrigo-sherpa.html" />
   <meta property="og:image" content="https://www.nukawastudio.com/assets/images/abrigo/abrigo-sherpa-beige.webp" />
   <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../assets/ficha/producto.css?v=1" />
   <!-- GA4 -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -51,86 +51,37 @@
     })(window, document, "clarity", "script", "sn9scd20px");
   </script>
 </head>
-<body>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCDKSLV8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="site-header product-header">
-    <a class="brand" href="../index.html" aria-label="ÑukawaStudio, inicio"><span class="brand-name">ÑukawaStudio</span><span class="brand-origin">Otavalo · Ecuador</span></a>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="../index.html#coleccion">Colección</a>
-      <a class="nav-contact" href="https://wa.me/593968604535?text=Hola%2C%20tengo%20una%20consulta%20sobre%20el%20Abrigo%20Sherpa%20Texturizado">Ayuda por WhatsApp</a>
-    </nav>
-  </header>
-  <main id="contenido" class="product-main">
-    <p class="breadcrumb"><a href="../index.html">Inicio</a><span>/</span><a href="../index.html#coleccion">Abrigos</a><span>/</span><span>Abrigo Sherpa Texturizado</span></p>
-    <section class="product-layout">
-      <div class="product-gallery">
-        <div class="carrusel">
-          <img id="producto-img" src="../assets/images/abrigo/abrigo-sherpa-beige.webp" alt="Abrigo sherpa texturizado beige para mujer, con cuello alto y bolsillos amplios" fetchpriority="high" decoding="async" />
-          <p class="selected-color">Color: Beige</p>
-        </div>
-      </div>
-      <div class="product-info">
-        <p class="eyebrow">Abrigos · Textura cálida</p>
-        <h1>Abrigo Sherpa Texturizado para mujer</h1>
-        <p class="product-intro">Una prenda cálida en sherpa beige, con textura acolchada y una silueta cómoda para los días frescos.</p>
-        <p class="product-price">$24,99 <span>USD</span></p>
-        <p class="field-label">Color</p><p class="color-help">Beige</p>
-        <div class="selector-talla">
-          <label for="talla">Selecciona tu talla</label>
-          <select id="talla"><option value="">Elegir talla</option><option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select>
-          <a class="size-guide-link" href="../guia-tallas/?prenda=abrigo-sherpa&amp;color=Beige" data-size-guide data-color="Beige">Encuentra tu talla</a>
-        </div>
-        <div class="product-actions">
-          <button type="button" class="button button-primary" onclick="enviarWhatsApp()">Pedir por WhatsApp</button>
-          <button type="button" class="button button-quiet" onclick="toggleInformacion()">Detalles de compra</button>
-        </div>
-        <div id="informacion-compra" class="purchase-details" style="display:none;">
-          <h2>Detalles de compra</h2>
-          <p>Precio: <strong>$24,99 USD</strong></p>
-          <p>Entrega: 24 a 72 horas tras la confirmación.</p>
-          <p>El pedido se coordina por transferencia previa. Para cambios, se cubre el costo del envío.</p>
-        </div>
-        <div class="product-features">
-          <h2>Detalles del diseño</h2>
-          <ul><li>Sherpa suave con textura acolchada.</li><li>Cuello alto y cierre frontal.</li><li>Dos bolsillos amplios al frente.</li><li>Tallas XS a XXL.</li></ul>
-        </div>
-      </div>
-    </section>
-    <section class="related-section">
-      <p class="eyebrow">También puedes descubrir</p>
-      <div class="related-links"><a href="abrigo.html">Abrigo Flowers ↗</a><a href="botones.html">Abrigo con Botones ↗</a><a href="jacket.html">Jacket Flowers ↗</a></div>
-    </section>
-  </main>
-  <footer class="site-footer product-footer"><a class="brand brand-footer" href="../index.html"><span class="brand-name">ÑukawaStudio</span><span class="brand-origin">Otavalo · Ecuador</span></a><a href="../index.html#coleccion">Volver a la colección</a><small>© 2026 ÑukawaStudio · Imbabura, Ecuador</small></footer>
-  <script>
-    function enviarWhatsApp() {
-      const talla=document.getElementById("talla").value;
-      if(!talla){alert("Por favor, selecciona una talla antes de continuar.");return;}
-      const numero="593968604535";
-      const imagen=window.location.origin+"/assets/images/abrigo/abrigo-sherpa-beige.webp";
-      const mensaje=`¡Hola! Quiero ordenar el *Abrigo Sherpa Texturizado*.
-Talla: ${talla}
-Color: Beige
-Imagen: ${imagen}`;
-      if(typeof fbq==="function"){
-        fbq("track","InitiateCheckout",{content_name:"Abrigo Sherpa Texturizado",content_category:"Abrigo",content_type:"product",value:24.99,currency:"USD"});
-        fbq("track","Contact",{content_name:"Abrigo Sherpa Texturizado",content_category:"Abrigo",contact_method:"whatsapp",page:window.location.pathname});
-      }
-      if(typeof gtag==="function")gtag("event","click_whatsapp_abrigo_sherpa",{event_category:"conversion",event_label:"Abrigo Sherpa Texturizado - botón WhatsApp",color_seleccionado:"Beige",talla_seleccionada:talla});
-      window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`,"_blank");
-    }
-    function toggleInformacion(){
-      const info=document.getElementById("informacion-compra");
-      info.style.display=(info.style.display==="none"||info.style.display==="")?"block":"none";
-    }
-    document.addEventListener("DOMContentLoaded",function(){
-      if(typeof fbq==="function")fbq("track","ViewContent",{content_name:"Abrigo Sherpa Texturizado",content_category:"Abrigo",content_type:"product",value:24.99,currency:"USD"});
-      document.getElementById("talla").addEventListener("change",function(){
-        if(this.value&&typeof fbq==="function")fbq("track","AddToCart",{content_name:"Abrigo Sherpa Texturizado",content_category:"Abrigo",content_type:"product",size:this.value,value:24.99,currency:"USD"});
-      });
-    });
-  </script>
-  <script defer src="../assets/guia-tallas.js"></script>
-</body>
-</html>
+<body data-product="{&quot;name&quot;:&quot;Abrigo Sherpa Texturizado&quot;,&quot;line&quot;:[&quot;Abrigo Sherpa&quot;,&quot;Texturizado&quot;],&quot;family&quot;:&quot;Abrigo&quot;,&quot;id&quot;:&quot;abrigo-sherpa&quot;,&quot;eyebrow&quot;:&quot;ABRIGOS · TEXTURA SHERPA&quot;,&quot;price&quot;:&quot;24,99&quot;,&quot;intro&quot;:&quot;Sherpa beige con textura acolchada, cuello alto y bolsillos amplios.&quot;,&quot;variants&quot;:[[1,&quot;Beige&quot;,&quot;abrigo/abrigo-sherpa-beige.webp&quot;]],&quot;facts&quot;:[&quot;24 a 72 h tras confirmar. Consulta el costo según tu destino.&quot;,&quot;Transferencia previa.&quot;,&quot;El costo del envío por cambio corre por tu cuenta.&quot;],&quot;event&quot;:&quot;click_whatsapp_abrigo_sherpa&quot;,&quot;label&quot;:&quot;Abrigo Sherpa Texturizado - botón WhatsApp&quot;,&quot;detail&quot;:&quot;Ver textura de cerca&quot;,&quot;related&quot;:[&quot;abrigo&quot;,&quot;botones&quot;],&quot;slug&quot;:&quot;abrigo-sherpa&quot;}">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCDKSLV8" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header><div class="head wrap"><a href="../index.html" class="brand">ÑukawaStudio <small>OTAVALO · ECUADOR</small></a><a href="../index.html#coleccion">Ver colección</a></div></header>
+<main class="wrap" id="contenido">
+<div class="crumb"><a href="../index.html#coleccion">Colección</a> / Abrigo Sherpa Texturizado</div>
+<section class="product" aria-labelledby="title">
+  <div class="media">
+    <figure class="photo" id="frame"><img id="hero" src="/assets/images/abrigo/abrigo-sherpa-beige.webp" alt="Abrigo Sherpa Texturizado en Beige" fetchpriority="high" decoding="async"></figure>
+    <div class="view" role="group" aria-label="Vista de la prenda"><button type="button" data-view="look" aria-pressed="true">Vista completa</button><button type="button" data-view="detail" aria-pressed="false">Ver textura de cerca</button></div>
+    <p id="caption" class="caption">Abrigo Sherpa Texturizado · Beige</p>
+  </div>
+  <div class="info">
+    <p class="eyebrow">ABRIGOS · TEXTURA SHERPA</p>
+    <h1 id="title">Abrigo Sherpa <span>Texturizado</span></h1>
+    <p class="intro">Sherpa beige con textura acolchada, cuello alto y bolsillos amplios.</p><p class="price">$24,99 <span>USD</span></p>
+    <fieldset><legend>Color <b id="color">Beige</b></legend><div class="colors" id="colors" hidden></div><p class="hint">Confirma la disponibilidad por WhatsApp.</p></fieldset>
+    <fieldset><legend>Talla <b id="size">Sin elegir</b></legend><div class="sizes" id="sizes"></div><a class="guide" id="guide" target="_blank" rel="noopener" href="../guia-tallas/?prenda=abrigo-sherpa&amp;color=Beige">Ver guía de tallas</a></fieldset>
+    <div class="order" id="order"><a class="primary" id="buy" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20Sherpa%20Texturizado.%20Color%3A%20Beige." target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="help" id="help" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20Sherpa%20Texturizado.%20Color%3A%20Beige." target="_blank" rel="noopener">Ayúdame a elegir mi talla</a></div>
+    <div class="facts"><div><strong>Entrega</strong><span>24 a 72 h tras confirmar. Consulta el costo según tu destino.</span></div><div><strong>Pago</strong><span>Transferencia previa.</span></div><div><strong>Cambios</strong><span>El costo del envío por cambio corre por tu cuenta.</span></div></div>
+    <details class="product-features"><summary>Detalles de la prenda</summary><ul><li>Sherpa suave con textura acolchada.</li><li>Cuello alto y cierre frontal.</li><li>Dos bolsillos amplios al frente.</li><li>Tallas XS a XXL.</li></ul></details>
+  </div>
+</section>
+<section class="trust" aria-label="Conoce ÑukawaStudio">
+  <div><p class="eyebrow">DISEÑO Y CONFECCIÓN</p><h2>Desde Otavalo</h2><p>Diseñamos y confeccionamos nuestros abrigos y chaquetas en Otavalo.</p><div class="media-grid" id="taller-fotos" hidden></div></div>
+  <div><p class="eyebrow">OPINIÓN DE LA TIENDA</p><h2>Lo que dicen nuestras clientas</h2><blockquote>“Todos me preguntan dónde la compré. ¡Está hermosa la chaqueta!”</blockquote><p class="hint">Sandra · Opinión de la tienda.</p><div class="media-grid" id="testimonios-fotos" hidden></div></div>
+</section>
+<section class="related" aria-labelledby="related-title"><p class="eyebrow">SIGUE EXPLORANDO</p><h2 id="related-title">También te puede gustar</h2><div class="relatedgrid"><a href="abrigo.html"><img src="/assets/images/abrigo/abrigo_color1.webp" alt="Abrigo Flowers Largo 3/4" loading="lazy"><strong>Abrigo Flowers Largo 3/4</strong><span>$24,99 USD</span></a><a href="botones.html"><img src="/assets/images/botones/Abrigo_AzulMarin.webp" alt="Abrigo con Botones" loading="lazy"><strong>Abrigo con Botones</strong><span>$24,99 USD</span></a></div></section>
+</main>
+<footer><div class="wrap"><span>ÑukawaStudio · Otavalo, Ecuador</span><div class="product-footer-links"><a href="../index.html#coleccion">Ver colección</a><a href="../privacidad.html">Privacidad</a></div></div></footer>
+<div class="dock" id="dock" hidden><div><strong>$24,99</strong><span id="dock-selection">Beige</span></div><a class="primary" id="dock-buy" target="_blank" rel="noopener" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20Sherpa%20Texturizado.%20Color%3A%20Beige.">Consultar por WhatsApp</a></div>
+<p class="sr" id="announce" aria-live="polite"></p>
+<script defer src="../assets/ficha/producto.js?v=1"></script>
+</body></html>
