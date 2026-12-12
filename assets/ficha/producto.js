@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 const p=JSON.parse(document.body.dataset.product);
-const variants=p.variants, sizes=['XS','S','M','L','XL','XXL'];
+const variants=p.variants, sizes=Array.isArray(p.sizes)&&p.sizes.length ? p.sizes : ['XS','S','M','L','XL','XXL'];
 const el=id=>document.getElementById(id);
 const official='https://www.nukawastudio.com';
 const gallery='https://nukawastudio-galeria-publicada.unitedguide1.chatgpt.site';
@@ -33,7 +33,7 @@ function render(announce){
   if(el('hero').getAttribute('src')!==src)el('hero').src=src;
   el('hero').alt=(mode==='detail'?'Acercamiento de ':'')+p.name+' en '+variant[1];
   el('frame').classList.toggle('detail',mode==='detail');
-  el('caption').textContent=mode==='detail'?'Acercamiento de la foto · '+variant[1]:p.name+' · '+variant[1];
+  el('caption').textContent=mode==='detail'?'Acercamiento de la foto · '+variant[1]:(p.captionColorOnly?'Color en la foto: ':p.name+' · ')+variant[1];
   el('color').textContent=variant[1];el('size').textContent=size||'Sin elegir';
   document.querySelectorAll('#colors button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===variant[1])));
   document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===size)));
