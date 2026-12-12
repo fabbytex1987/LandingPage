@@ -10,6 +10,44 @@ let shippingEnds=shippingClock&&shippingLabel ? Date.now()+shippingWindowSeconds
 const official='https://www.nukawastudio.com';
 const gallery='https://nukawastudio-galeria-publicada.unitedguide1.chatgpt.site';
 let variant=variants[0], size='', mode='look';
+const editorial=p.id==='abrigo-flowers' && el('beige-editorial');
+const editorialStrip=editorial && el('beige-strip');
+const editorialButtons=editorialStrip ? [...editorial.querySelectorAll('[data-editorial-index]')] : [];
+function editorialIndex(){
+  if(!editorialStrip.clientWidth)return 0;
+  return Math.max(0,Math.min(editorialButtons.length-1, Math.round(editorialStrip.scrollLeft/editorialStrip.clientWidth)));
+}
+function markEditorial(index){
+  editorialButtons.forEach((b,i)=>{
+    const pressed=String(i===index);
+    if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
+  });
+}
+function moveEditorial(index, motion){
+  const next=Math.max(0,Math.min(editorialButtons.length-1,index));
+  const behavior=motion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant';
+  editorialStrip.scrollTo({left:next*editorialStrip.clientWidth,behavior});
+  if(behavior==='instant')markEditorial(next);
+}
+if(editorialStrip&&editorialButtons.length){
+  editorialButtons.forEach((b,i)=>b.addEventListener('click',()=>moveEditorial(i,true)));
+  editorialStrip.addEventListener('scroll',()=>markEditorial(editorialIndex()),{passive:true});
+  editorialStrip.addEventListener('keydown',e=>{
+    const current=editorialIndex();
+    const target={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:editorialButtons.length-1}[e.key];
+    if(typeof target!=='number')return;
+    e.preventDefault();
+    moveEditorial(target,true);
+  });
+}
+function renderEditorial(){
+  if(!editorialStrip||!editorialButtons.length)return;
+  const show=variant[0]===1, wasHidden=editorial.hidden;
+  editorial.hidden=!show;
+  el('frame').hidden=show;
+  el('floral-views').hidden=show;
+  if(show&&wasHidden)moveEditorial(0,false);
+}
 const path=v=>'/assets/images/'+v[2];
 const value=Number(p.price.replace(',','.'));
 const analytics={content_name:p.name,content_category:p.family,content_type:'product',value,currency:'USD'};
@@ -34,6 +72,7 @@ for(const v of variants){
 for(const s of sizes)button(el('sizes'),s,()=>{size=size===s?'':s;render(true);if(size)meta('AddToCart',{...analytics,size});}).dataset.value=s;
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.view;render(false);}));
 function render(announce){
+  renderEditorial();
   const src=path(variant);
   if(el('hero').getAttribute('src')!==src)el('hero').src=src;
   el('hero').alt=(mode==='detail'?'Acercamiento de ':'')+p.name+' en '+variant[1];
