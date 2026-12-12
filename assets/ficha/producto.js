@@ -39,7 +39,11 @@ function render(announce){
   document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===size)));
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
   el('guide').href='/guia-tallas/?prenda='+encodeURIComponent(p.id)+'&color='+encodeURIComponent(variant[1]);
-  for(const id of ['buy','dock-buy']){el(id).href=contact();el(id).textContent=size?'Pedir por WhatsApp':'Consultar por WhatsApp';}
+  for(const id of ['buy','dock-buy']){
+    const cta=el(id);
+    cta.href=contact();
+    if(!cta.dataset.keepLabel)cta.textContent=size?'Pedir por WhatsApp':'Consultar por WhatsApp';
+  }
   el('help').href=contact(true);el('dock-selection').textContent=variant[1]+(size?' · '+size:'');
   if(announce)el('announce').textContent='Color '+variant[1]+(size?', talla '+size:', sin talla elegida')+'.';
 }
