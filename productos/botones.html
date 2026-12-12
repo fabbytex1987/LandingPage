@@ -21,10 +21,45 @@
   <meta property="og:title" content="Abrigo de mujer con botones | ÑukawaStudio" />
   <meta property="og:description" content="Abrigo con Botones para mujer: descubre sus colores y tallas XS a XXL y elige un diseño clásico para tus planes cotidianos." />
   <meta property="og:url" content="https://www.nukawastudio.com/productos/botones.html" />
-  <meta property="og:image" content="https://www.nukawastudio.com/assets/images/botones/Abrigo_Beige.webp" />
+  <meta property="og:image" content="https://www.nukawastudio.com/assets/images/botones/editorial-beige-frente.webp" />
 
   <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
   <link rel="stylesheet" href="../assets/ficha/producto.css?v=2" />
+  <style>
+    #frame.photo {
+      aspect-ratio: 2 / 3;
+      width: min(100%, 460px);
+      height: auto;
+      margin-inline: auto;
+    }
+    #frame.photo img {
+      object-fit: contain;
+      object-position: center;
+      transform-origin: 50% 39%;
+    }
+    #frame.photo.detail img { transform: scale(2.1); }
+    .floral-product { grid-template-areas: 'media title' 'media info'; grid-template-rows: auto 1fr; row-gap: 12px; }
+    .floral-product h1 { grid-area: title; font-size: clamp(1.9rem, 4vw, 3.1rem); }
+    .floral-product .media { grid-area: media; min-width: 0; }
+    .floral-product .info { grid-area: info; min-width: 0; }
+    .floral-product .info .intro { margin-top: 0; }
+    @media (max-width: 730px) {
+      .floral-product { grid-template-areas: 'title' 'media' 'info'; grid-template-rows: auto; row-gap: 16px; }
+    }
+    #floral-editorial { position:relative; width:min(100%,460px); margin-inline:auto; }
+    #floral-editorial[hidden], #frame[hidden], #floral-views[hidden] { display:none; }
+    .editorial-strip { display:flex; width:100%; aspect-ratio:2 / 3; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:13px; background:#e8dccc; }
+    .editorial-strip::-webkit-scrollbar { display:none; }
+    .editorial-strip:focus-visible { outline:3px solid #985939; outline-offset:3px; }
+    .editorial-strip img { flex:0 0 100%; display:block; width:100%; min-width:0; height:100%; object-fit:contain; scroll-snap-align:start; scroll-snap-stop:always; }
+    #floral-count { position:absolute; z-index:1; inset:auto .6rem .6rem auto; padding:.28rem .52rem; border:0; border-radius:6px; background:rgba(34,29,25,.70); color:#fff; font:500 .75rem/1.25 system-ui,sans-serif; font-variant-numeric:tabular-nums; cursor:pointer; }
+    #floral-count:focus-visible { outline:2px solid #fff; outline-offset:-3px; }
+    .buy-whatsapp { gap: .5rem; }
+    .buy-whatsapp svg { flex: 0 0 auto; }
+    .color-phrase { font-family:Georgia,serif; font-size:clamp(1.12rem, 4vw, 1.38rem); line-height:1.37; }
+    .selected-color b { margin-left:0; }
+    .dock .buy-whatsapp span { color:inherit; }
+  </style>
 
   <!-- GA4 --><script>
     window.dataLayer = window.dataLayer || [];
@@ -67,27 +102,34 @@
   </script>
 </head>
 
-<body data-product="{&quot;name&quot;:&quot;Abrigo con Botones&quot;,&quot;line&quot;:[&quot;Abrigo con&quot;,&quot;Botones&quot;],&quot;family&quot;:&quot;Abrigo&quot;,&quot;id&quot;:&quot;abrigo-botones&quot;,&quot;eyebrow&quot;:&quot;ABRIGOS · CORTE CLÁSICO&quot;,&quot;price&quot;:&quot;24,99&quot;,&quot;intro&quot;:&quot;Abrigo clásico con botones al frente, disponible en varios colores.&quot;,&quot;variants&quot;:[[1,&quot;Azul Marino&quot;,&quot;botones/Abrigo_AzulMarin.webp&quot;],[2,&quot;Beige&quot;,&quot;botones/Abrigo_Beige.webp&quot;],[3,&quot;Café Oscuro&quot;,&quot;botones/Abrigo_CafeOscuro.webp&quot;],[4,&quot;Gris&quot;,&quot;botones/Abrigo_Gris.webp&quot;],[5,&quot;Hueso&quot;,&quot;botones/Abrigo_Hueso.webp&quot;],[6,&quot;Mostaza&quot;,&quot;botones/Abrigo_Mostaza.webp&quot;],[7,&quot;Negro&quot;,&quot;botones/Abrigo_Negro.webp&quot;],[8,&quot;Verde Militar&quot;,&quot;botones/Abrigo_VerdeM.webp&quot;],[9,&quot;Vino&quot;,&quot;botones/Abrigo_Vino.webp&quot;]],&quot;facts&quot;:[&quot;De 2 a 3 días laborables tras confirmar el pedido.&quot;,&quot;Depósito bancario o transferencia.&quot;,&quot;El costo del envío por cambio corre por cuenta del comprador.&quot;],&quot;event&quot;:&quot;click_whatsapp_botones&quot;,&quot;label&quot;:&quot;Abrigo con Botones WhatsApp&quot;,&quot;detail&quot;:&quot;Ver textura y botones&quot;,&quot;related&quot;:[&quot;abrigo&quot;,&quot;abrigo-sherpa&quot;],&quot;slug&quot;:&quot;botones&quot;,&quot;shippingPromo&quot;:true}">
+<body data-product="{&quot;name&quot;:&quot;Abrigo con Botones&quot;,&quot;line&quot;:[&quot;Abrigo con&quot;,&quot;Botones&quot;],&quot;family&quot;:&quot;Abrigo&quot;,&quot;id&quot;:&quot;abrigo-botones&quot;,&quot;eyebrow&quot;:&quot;ABRIGOS · CORTE CLÁSICO&quot;,&quot;price&quot;:&quot;24,99&quot;,&quot;intro&quot;:&quot;Abrigo clásico con botones al frente, disponible en varios colores.&quot;,&quot;variants&quot;:[[1,&quot;Azul Marino&quot;,&quot;botones/editorial-azul-marino-frente.webp&quot;],[2,&quot;Beige&quot;,&quot;botones/editorial-beige-frente.webp&quot;],[3,&quot;Café Oscuro&quot;,&quot;botones/editorial-cafe-oscuro-frente.webp&quot;],[4,&quot;Gris&quot;,&quot;botones/editorial-gris-frente.webp&quot;],[5,&quot;Hueso&quot;,&quot;botones/editorial-hueso-frente.webp&quot;],[6,&quot;Mostaza&quot;,&quot;botones/editorial-mostaza-frente.webp&quot;],[7,&quot;Negro&quot;,&quot;botones/editorial-negro-frente.webp&quot;],[8,&quot;Verde Militar&quot;,&quot;botones/editorial-verde-militar-frente.webp&quot;],[9,&quot;Vino&quot;,&quot;botones/editorial-vino-frente.webp&quot;],[10,&quot;Terracota&quot;,&quot;botones/editorial-terracota-frente.webp&quot;],[11,&quot;Palo de Rosa&quot;,&quot;botones/editorial-palo-de-rosa-frente.webp&quot;]],&quot;facts&quot;:[&quot;De 2 a 3 días laborables tras confirmar el pedido.&quot;,&quot;Depósito bancario o transferencia.&quot;,&quot;El costo del envío por cambio corre por cuenta del comprador.&quot;],&quot;event&quot;:&quot;click_whatsapp_botones&quot;,&quot;label&quot;:&quot;Abrigo con Botones WhatsApp&quot;,&quot;detail&quot;:&quot;Ver textura y botones&quot;,&quot;related&quot;:[&quot;abrigo&quot;,&quot;abrigo-sherpa&quot;],&quot;slug&quot;:&quot;botones&quot;,&quot;shippingPromo&quot;:true,&quot;editorialPhotos&quot;:{&quot;1&quot;:[&quot;botones/editorial-azul-marino-frente.webp&quot;,&quot;botones/editorial-azul-marino-plano-medio.webp&quot;,&quot;botones/editorial-azul-marino-detalle.webp&quot;,&quot;botones/editorial-azul-marino-espalda.webp&quot;],&quot;2&quot;:[&quot;botones/editorial-beige-frente.webp&quot;,&quot;botones/editorial-beige-plano-medio.webp&quot;,&quot;botones/editorial-beige-detalle.webp&quot;,&quot;botones/editorial-beige-espalda.webp&quot;],&quot;3&quot;:[&quot;botones/editorial-cafe-oscuro-frente.webp&quot;,&quot;botones/editorial-cafe-oscuro-plano-medio.webp&quot;,&quot;botones/editorial-cafe-oscuro-detalle.webp&quot;,&quot;botones/editorial-cafe-oscuro-espalda.webp&quot;],&quot;4&quot;:[&quot;botones/editorial-gris-frente.webp&quot;,&quot;botones/editorial-gris-plano-medio.webp&quot;,&quot;botones/editorial-gris-detalle.webp&quot;,&quot;botones/editorial-gris-espalda.webp&quot;],&quot;5&quot;:[&quot;botones/editorial-hueso-frente.webp&quot;,&quot;botones/editorial-hueso-plano-medio.webp&quot;,&quot;botones/editorial-hueso-detalle.webp&quot;,&quot;botones/editorial-hueso-espalda.webp&quot;],&quot;6&quot;:[&quot;botones/editorial-mostaza-frente.webp&quot;,&quot;botones/editorial-mostaza-plano-medio.webp&quot;,&quot;botones/editorial-mostaza-detalle.webp&quot;,&quot;botones/editorial-mostaza-espalda.webp&quot;],&quot;7&quot;:[&quot;botones/editorial-negro-frente.webp&quot;,&quot;botones/editorial-negro-plano-medio.webp&quot;,&quot;botones/editorial-negro-detalle.webp&quot;,&quot;botones/editorial-negro-espalda.webp&quot;],&quot;8&quot;:[&quot;botones/editorial-verde-militar-frente.webp&quot;,&quot;botones/editorial-verde-militar-plano-medio.webp&quot;,&quot;botones/editorial-verde-militar-detalle.webp&quot;,&quot;botones/editorial-verde-militar-espalda.webp&quot;],&quot;9&quot;:[&quot;botones/editorial-vino-frente.webp&quot;,&quot;botones/editorial-vino-plano-medio.webp&quot;,&quot;botones/editorial-vino-detalle.webp&quot;,&quot;botones/editorial-vino-espalda.webp&quot;],&quot;10&quot;:[&quot;botones/editorial-terracota-frente.webp&quot;,&quot;botones/editorial-terracota-plano-medio.webp&quot;,&quot;botones/editorial-terracota-detalle.webp&quot;,&quot;botones/editorial-terracota-espalda.webp&quot;],&quot;11&quot;:[&quot;botones/editorial-palo-de-rosa-frente.webp&quot;,&quot;botones/editorial-palo-de-rosa-plano-medio.webp&quot;,&quot;botones/editorial-palo-de-rosa-detalle.webp&quot;,&quot;botones/editorial-palo-de-rosa-espalda.webp&quot;]},&quot;colorPhrases&quot;:{&quot;1&quot;:&quot;A veces, vestirte bien es lo más sencillo del día.&quot;,&quot;2&quot;:&quot;Para esos días tranquilos que no necesitan mucho más.&quot;,&quot;3&quot;:&quot;Tiene algo de volver a un lugar que te hace sentir en casa.&quot;,&quot;4&quot;:&quot;Ese abrigo que eliges sin pensarlo y vuelves a elegir mañana.&quot;,&quot;5&quot;:&quot;Un poco de luz para las mañanas más frías.&quot;,&quot;6&quot;:&quot;La alegría de ponerle un toque de color a un día cualquiera.&quot;,&quot;7&quot;:&quot;De esos días en que menos se siente justo.&quot;,&quot;8&quot;:&quot;Para salir a despejarte, aunque el cielo diga lo contrario.&quot;,&quot;9&quot;:&quot;Hay noches en las que dan ganas de quedarse un rato más.&quot;,&quot;10&quot;:&quot;Tiene el calorcito de los últimos minutos al sol.&quot;,&quot;11&quot;:&quot;Un detalle suave que se siente muy tuyo.&quot;}}">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCDKSLV8"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header><div class="head wrap"><a href="../index.html" class="brand">ÑukawaStudio <small>OTAVALO · ECUADOR</small></a><a href="../index.html#coleccion">Ver colección</a></div></header>
 <main class="wrap" id="contenido">
-<div class="crumb"><a href="../index.html#coleccion">Colección</a> / Abrigo con Botones</div>
-<section class="product" aria-labelledby="title">
+<div class="crumb"><a href="../index.html#coleccion">Colección</a> / Abrigos</div>
+<section class="product floral-product" aria-labelledby="title">
+  <h1 id="title">Abrigo con Botones</h1>
   <div class="media">
-    <figure class="photo" id="frame"><img id="hero" src="/assets/images/botones/Abrigo_AzulMarin.webp" alt="Abrigo con Botones en Azul Marino" fetchpriority="high" decoding="async"></figure>
-    <div class="view" role="group" aria-label="Vista de la prenda"><button type="button" data-view="look" aria-pressed="true">Vista completa</button><button type="button" data-view="detail" aria-pressed="false">Ver textura y botones</button></div>
-    <p id="caption" class="caption">Abrigo con Botones · Azul Marino</p>
+    <div id="floral-editorial" role="region" aria-label="Galería: Abrigo con Botones en Azul Marino" hidden>
+      <div class="editorial-strip" id="floral-strip" tabindex="0" aria-label="Desliza horizontalmente o usa las flechas del teclado">
+        <img src="/assets/images/botones/editorial-azul-marino-frente.webp" width="508" height="762" alt="Abrigo con Botones en Azul Marino de cuerpo entero" fetchpriority="high" decoding="async">
+        <img src="/assets/images/botones/editorial-azul-marino-plano-medio.webp" width="508" height="762" alt="Plano medio: Abrigo con Botones en Azul Marino" loading="lazy" decoding="async">
+        <img src="/assets/images/botones/editorial-azul-marino-detalle.webp" width="508" height="762" alt="Detalle de la textura: Abrigo con Botones en Azul Marino" loading="lazy" decoding="async">
+        <img src="/assets/images/botones/editorial-azul-marino-espalda.webp" width="508" height="762" alt="Vista de espalda: Abrigo con Botones en Azul Marino" loading="lazy" decoding="async">
+      </div>
+      <button type="button" id="floral-count" aria-label="Foto 1 de 4. Mostrar siguiente foto" title="Siguiente foto">1/4</button>
+    </div>
+    <figure class="photo" id="frame"><img id="hero" src="/assets/images/botones/editorial-azul-marino-frente.webp" alt="Abrigo con Botones en Azul Marino" decoding="async"></figure>
+    <div class="view" id="floral-views" role="group" aria-label="Vista de la prenda"><button type="button" data-view="look" aria-pressed="true">Vista completa</button><button type="button" data-view="detail" aria-pressed="false">Ver textura y botones</button></div>
   </div>
   <div class="info">
-    <p class="eyebrow">ABRIGOS · CORTE CLÁSICO</p>
-    <h1 id="title">Abrigo con <span>Botones</span></h1>
-    <p class="intro">Abrigo clásico con botones al frente, disponible en varios colores.</p><p class="price">$24,99 <span>USD</span></p>
-    <fieldset><legend>Color <b id="color">Azul Marino</b></legend><div class="colors" id="colors" ></div><p class="hint">Confirma la disponibilidad por WhatsApp.</p></fieldset>
+    <p class="intro color-phrase" id="color-phrase">A veces, vestirte bien es lo más sencillo del día.</p><p class="price">$24,99 <span>USD</span></p>
+    <fieldset><legend class="selected-color"><span class="sr">Color seleccionado: </span><b id="color">Azul Marino</b></legend><div class="colors" id="colors" ></div><p class="hint">Confirma la disponibilidad por WhatsApp.</p></fieldset>
     <fieldset><legend>Talla <b id="size">Sin elegir</b></legend><div class="sizes" id="sizes"></div><a class="guide" id="guide" target="_blank" rel="noopener" href="../guia-tallas/?prenda=abrigo-botones&amp;color=Azul%20Marino">Ver guía de tallas</a></fieldset>
     <div class="shipping-promo"><strong id="shipping-label" role="status">Consulta el envío</strong><span id="shipping-clock" class="shipping-clock" role="timer" aria-label="Tiempo restante para la promoción" hidden>00:00</span></div>
-    <div class="order" id="order"><a class="primary" id="buy" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20con%20Botones.%20Color%3A%20Azul%20Marino." target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="help" id="help" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20con%20Botones.%20Color%3A%20Azul%20Marino." target="_blank" rel="noopener">Ayúdame a elegir mi talla</a></div>
+    <div class="order" id="order"><a class="primary buy-whatsapp" id="buy" data-keep-label="true" aria-label="Comprar por WhatsApp" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20con%20Botones.%20Color%3A%20Azul%20Marino." target="_blank" rel="noopener"><span>COMPRAR</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" fill="none"><path d="M20.9 11.5a8.8 8.8 0 0 1-13.1 7.7l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.5-4.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 7.2c.5-.5 1.1-.5 1.4.1l1 1.8c.2.4-.2.7-.7 1.2.7 1.6 1.9 2.7 3.4 3.4.6-.6.8-1.1 1.3-.8l1.8 1c.6.3.5.8.2 1.3-.4.7-1.4 1-2.2.8-3.1-.6-6.1-3.5-6.9-6.4-.2-.9.1-1.9.7-2.4Z" fill="currentColor"/></svg></a><a class="help" id="help" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20con%20Botones.%20Color%3A%20Azul%20Marino." target="_blank" rel="noopener">Ayúdame a elegir mi talla</a></div>
     <div class="facts"><div><strong>Entrega</strong><span>De 2 a 3 días laborables tras confirmar el pedido.</span></div><div><strong>Pago</strong><span>Depósito bancario o transferencia.</span></div><div><strong>Cambios</strong><span>El costo del envío por cambio corre por cuenta del comprador.</span></div></div>
     <details class="product-features"><summary>Detalles de la prenda</summary><ul><li>Cierre frontal con botones.</li><li>Disponible en varios colores.</li><li>Tallas XS a XXL.</li></ul></details>
   </div>
@@ -96,10 +138,10 @@
   <div><p class="eyebrow">DISEÑO Y CONFECCIÓN</p><h2>Desde Otavalo</h2><p>Diseñamos y confeccionamos nuestros abrigos y chaquetas en Otavalo.</p><div class="media-grid" id="taller-fotos" hidden></div></div>
   <div><p class="eyebrow">OPINIÓN DE LA TIENDA</p><h2>Lo que dicen nuestras clientas</h2><blockquote>“Todos me preguntan dónde la compré. ¡Está hermosa la chaqueta!”</blockquote><p class="hint">Sandra · Opinión de la tienda.</p><div class="media-grid" id="testimonios-fotos" hidden></div></div>
 </section>
-<section class="related" aria-labelledby="related-title"><p class="eyebrow">SIGUE EXPLORANDO</p><h2 id="related-title">También te puede gustar</h2><div class="relatedgrid"><a href="abrigo.html"><img src="/assets/images/abrigo/abrigo_color1.webp" alt="Abrigo Floral 3/4" loading="lazy"><strong>Abrigo Floral 3/4</strong><span>$24,99 USD</span></a><a href="abrigo-sherpa.html"><img src="/assets/images/abrigo/abrigo-sherpa-beige.webp" alt="Abrigo Sherpa Texturizado" loading="lazy"><strong>Abrigo Sherpa Texturizado</strong><span>$24,99 USD</span></a></div></section>
+<section class="related" aria-labelledby="related-title"><p class="eyebrow">SIGUE EXPLORANDO</p><h2 id="related-title">También te puede gustar</h2><div class="relatedgrid"><a href="abrigo.html"><img src="/assets/images/abrigo/abrigo_color1.webp" alt="Abrigo Floral 3/4" loading="lazy"><strong>Abrigo Floral 3/4</strong><span>$24,99 USD</span></a><a href="abrigo-sherpa.html"><img src="/assets/images/abrigo-sherpa/editorial-beige-frente.webp" alt="Abrigo Sherpa Texturizado" loading="lazy"><strong>Abrigo Sherpa Texturizado</strong><span>$24,99 USD</span></a></div></section>
 </main>
 <footer><div class="wrap"><span>ÑukawaStudio · Otavalo, Ecuador</span><div class="product-footer-links"><a href="../index.html#coleccion">Ver colección</a><a href="../privacidad.html">Privacidad</a></div></div></footer>
-<div class="dock" id="dock" hidden><div><strong>$24,99</strong><span id="dock-selection">Azul Marino</span></div><a class="primary" id="dock-buy" target="_blank" rel="noopener" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20con%20Botones.%20Color%3A%20Azul%20Marino.">Consultar por WhatsApp</a></div>
+<div class="dock" id="dock" hidden><div><strong>$24,99</strong><span id="dock-selection">Azul Marino</span></div><a class="primary buy-whatsapp" id="dock-buy" data-keep-label="true" aria-label="Comprar por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20con%20Botones.%20Color%3A%20Azul%20Marino."><span>COMPRAR</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" fill="none"><path d="M20.9 11.5a8.8 8.8 0 0 1-13.1 7.7l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.5-4.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 7.2c.5-.5 1.1-.5 1.4.1l1 1.8c.2.4-.2.7-.7 1.2.7 1.6 1.9 2.7 3.4 3.4.6-.6.8-1.1 1.3-.8l1.8 1c.6.3.5.8.2 1.3-.4.7-1.4 1-2.2.8-3.1-.6-6.1-3.5-6.9-6.4-.2-.9.1-1.9.7-2.4Z" fill="currentColor"/></svg></a></div>
 <p class="sr" id="announce" aria-live="polite"></p>
-<script defer src="../assets/ficha/producto.js?v=14"></script>
+<script defer src="../assets/ficha/producto.js?v=15"></script>
 </body></html>

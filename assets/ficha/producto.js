@@ -53,7 +53,9 @@ function renderEditorial(){
   if(!show){editorialVariant=null;return;}
   if(editorialVariant===variant[0])return;
   const label=p.name+' en '+variant[1];
-  const descriptions=[label+' de cuerpo entero','Plano medio: '+label,'Detalle de la sherpa y el aplique floral: '+label,(p.id==='jacket-flowers'?'Vista de espalda y cuello alto: ':'Vista de espalda y capucha: ')+label];
+  const closeup={'abrigo-flowers':'Detalle de la sherpa y el aplique floral','jacket-flowers':'Detalle de la sherpa y el aplique floral','abrigo-botones':'Detalle de la textura y los botones','abrigo-sherpa':'Detalle de la textura de sherpa'}[p.id] || 'Detalle';
+  const rear={'abrigo-flowers':'Vista de espalda y capucha','jacket-flowers':'Vista de espalda y cuello alto','abrigo-botones':'Vista de espalda y capucha','abrigo-sherpa':'Vista de espalda y cuello alto'}[p.id] || 'Vista de espalda';
+  const descriptions=[label+' de cuerpo entero','Plano medio: '+label,closeup+': '+label,rear+': '+label];
   editorial.setAttribute('aria-label','Galería: '+label);
   [...editorialStrip.querySelectorAll('img')].forEach((img,i)=>{
     const src='/assets/images/'+photos[i];

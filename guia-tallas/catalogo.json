@@ -48,7 +48,9 @@
         "Mostaza",
         "Negro",
         "Verde Militar",
-        "Vino"
+        "Vino",
+        "Terracota",
+        "Palo de Rosa"
       ],
       "tableId": "abrigos-tres-modelos"
     },
@@ -58,7 +60,12 @@
       "status": "ready",
       "productPage": "../productos/abrigo-sherpa.html",
       "colors": [
-        "Beige"
+        "Beige",
+        "Negro",
+        "Terracota",
+        "Verde Militar",
+        "Azul Marino",
+        "Palo de Rosa"
       ],
       "tableId": "abrigos-tres-modelos"
     }
