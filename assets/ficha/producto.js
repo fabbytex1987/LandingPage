@@ -54,6 +54,8 @@ function render(announce){
   el('frame').classList.toggle('detail',mode==='detail');
   const caption=el('caption');
   if(caption)caption.textContent=p.captionColorOnly ? variant[1] : (mode==='detail'?'Acercamiento de la foto · ':p.name+' · ')+variant[1];
+  const colorPhrase=p.colorPhrases && el('color-phrase');
+  if(colorPhrase)colorPhrase.textContent=p.colorPhrases[variant[0]]||p.intro;
   el('color').textContent=variant[1];el('size').textContent=size||'Sin elegir';
   document.querySelectorAll('#colors button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===variant[1])));
   document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===size)));
@@ -73,7 +75,7 @@ if(shippingEnds!==null){
   function updateShipping(){
     const seconds=Math.min(300,Math.max(0,Math.ceil((shippingEnds-Date.now())/1000)));
     shippingClock.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
-    const label=seconds>0?'Envío incluido':'Consulta el envío';
+    const label=seconds>0?'Envío incluido por tiempo limitado':'Consulta el envío';
     if(shippingLabel.textContent!==label)shippingLabel.textContent=label;
     if(!seconds){
       clearInterval(shippingInterval);
