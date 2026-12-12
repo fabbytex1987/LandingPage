@@ -20,14 +20,18 @@
     },
     {
       "id": "jacket-flowers",
-      "name": "Jacket Flowers corto",
+      "name": "Chompas Puffy Florales",
       "status": "pending",
       "productPage": "../productos/jacket.html",
       "colors": [
         "Camel",
         "Beige",
         "Negro",
-        "Café"
+        "Café",
+        "Terracota",
+        "Verde Militar",
+        "Azul Marino",
+        "Palo de Rosa"
       ]
     },
     {

@@ -10,7 +10,7 @@ let shippingEnds=shippingClock&&shippingLabel ? Date.now()+shippingWindowSeconds
 const official='https://www.nukawastudio.com';
 const gallery='https://nukawastudio-galeria-publicada.unitedguide1.chatgpt.site';
 let variant=variants[0], size='', mode='look';
-const editorial=p.id==='abrigo-flowers' && el('floral-editorial');
+const editorial=p.editorialPhotos && el('floral-editorial');
 const editorialStrip=editorial && el('floral-strip');
 const editorialCount=editorial && el('floral-count');
 const editorialTotal=editorialStrip ? editorialStrip.querySelectorAll('img').length : 0;
@@ -52,14 +52,14 @@ function renderEditorial(){
   el('floral-views').hidden=show;
   if(!show){editorialVariant=null;return;}
   if(editorialVariant===variant[0])return;
-  const label='Abrigo Floral 3/4 en '+variant[1];
+  const label=p.name+' en '+variant[1];
   const descriptions=[label+' de cuerpo entero','Plano medio: '+label,'Detalle de la sherpa y el aplique floral: '+label,'Vista de espalda y capucha: '+label];
   editorial.setAttribute('aria-label','Galería: '+label);
   [...editorialStrip.querySelectorAll('img')].forEach((img,i)=>{
     const src='/assets/images/'+photos[i];
     if(img.getAttribute('src')===src){img.alt=descriptions[i];return;}
     const replacement=document.createElement('img');
-    replacement.width=1024;replacement.height=1536;
+    replacement.width=Number(img.getAttribute('width'))||1024;replacement.height=Number(img.getAttribute('height'))||1536;
     replacement.alt=descriptions[i];replacement.decoding='async';
     if(i>0)replacement.loading='lazy';
     replacement.src=src;
