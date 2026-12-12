@@ -15,6 +15,7 @@ function contact(help=false){
   const lines=[help?'Hola, ¿me ayudan a elegir la talla de este modelo: '+p.name+'?':size?'Hola, quiero pedir: '+p.name+'. ¿Me confirman disponibilidad y envío?':'Hola, quisiera consultar disponibilidad y envío de este modelo: '+p.name+'.','Precio: $'+p.price+' USD','Color: '+variant[1]];
   if(size)lines.push((help?'Talla que estoy considerando: ':'Talla: ')+size);
   if(help)lines.push('Todavía tengo dudas sobre las medidas.');
+  if(p.shippingPromo&&!help)lines.push('¿Sigue vigente el envío incluido y aplica a mi destino?');
   lines.push('Foto: '+official+path(variant));
   return 'https://wa.me/593968604535?text='+encodeURIComponent(lines.join('\n'));
 }
@@ -33,7 +34,7 @@ function render(announce){
   if(el('hero').getAttribute('src')!==src)el('hero').src=src;
   el('hero').alt=(mode==='detail'?'Acercamiento de ':'')+p.name+' en '+variant[1];
   el('frame').classList.toggle('detail',mode==='detail');
-  el('caption').textContent=mode==='detail'?'Acercamiento de la foto · '+variant[1]:(p.captionColorOnly?'Color en la foto: ':p.name+' · ')+variant[1];
+  el('caption').textContent=p.captionColorOnly ? variant[1] : (mode==='detail'?'Acercamiento de la foto · ':p.name+' · ')+variant[1];
   el('color').textContent=variant[1];el('size').textContent=size||'Sin elegir';
   document.querySelectorAll('#colors button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===variant[1])));
   document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===size)));
