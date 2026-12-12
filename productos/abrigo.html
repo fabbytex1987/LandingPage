@@ -51,14 +51,14 @@
     .shipping-promo strong { line-height:1.25; }
     .shipping-clock { flex:none; min-width:3.15ch; text-align:center; font-size:clamp(1.65rem, 5vw, 2rem); font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; padding:.25rem .38rem; border-radius:5px; background:var(--paper); color:var(--accent); }
     .color-phrase { font-family:Georgia,serif; font-size:clamp(1.12rem, 4vw, 1.38rem); line-height:1.37; }
-    #beige-editorial { width:min(100%,460px); margin-inline:auto; }
+    #beige-editorial { position:relative; width:min(100%,460px); margin-inline:auto; }
     #beige-editorial[hidden], #frame[hidden], #floral-views[hidden] { display:none; }
     .editorial-strip { display:flex; width:100%; aspect-ratio:2 / 3; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:13px; background:#e8dccc; }
     .editorial-strip::-webkit-scrollbar { display:none; }
     .editorial-strip:focus-visible { outline:3px solid #985939; outline-offset:3px; }
     .editorial-strip img { flex:0 0 100%; display:block; width:100%; min-width:0; height:100%; object-fit:contain; scroll-snap-align:start; scroll-snap-stop:always; }
-    .editorial-controls { justify-content:center; gap:6px; }
-    .editorial-controls button { flex:1 1 0; min-width:0; line-height:1.2; padding-inline:5px; font-size:clamp(.74rem,2.6vw,.875rem); }
+    #beige-count { position:absolute; z-index:1; inset:auto .6rem .6rem auto; padding:.28rem .52rem; border:0; border-radius:6px; background:rgba(34,29,25,.70); color:#fff; font:500 .75rem/1.25 system-ui,sans-serif; font-variant-numeric:tabular-nums; cursor:pointer; }
+    #beige-count:focus-visible { outline:2px solid #fff; outline-offset:-3px; }
   </style>
 
   <!-- GA4 --><script>
@@ -118,12 +118,7 @@
         <img src="/assets/images/abrigo/beige-detalle.webp" width="1024" height="1536" alt="Detalle de la tela sherpa y del aplique floral" loading="lazy" decoding="async">
         <img src="/assets/images/abrigo/beige-espalda.webp" width="1024" height="1536" alt="Vista de espalda y capucha del Abrigo Floral beige" loading="lazy" decoding="async">
       </div>
-      <div class="view editorial-controls" role="group" aria-label="Elegir fotografía">
-        <button type="button" data-editorial-index="0" aria-pressed="true">Cuerpo entero</button>
-        <button type="button" data-editorial-index="1" aria-pressed="false">Plano medio</button>
-        <button type="button" data-editorial-index="2" aria-pressed="false">Detalle</button>
-        <button type="button" data-editorial-index="3" aria-pressed="false">Espalda</button>
-      </div>
+      <button type="button" id="beige-count" aria-label="Foto 1 de 4. Mostrar siguiente foto" title="Siguiente foto">1/4</button>
     </div>
     <figure class="photo" id="frame"><img id="hero" src="/assets/images/abrigo/abrigo_color1.webp" alt="Abrigo Floral 3/4 en Beige" fetchpriority="high" decoding="async"></figure>
     <div class="view" id="floral-views" role="group" aria-label="Vista de la prenda"><button type="button" data-view="look" aria-pressed="true">Cuerpo entero</button><button type="button" data-view="detail" aria-pressed="false">Ver textura y flores</button></div>
@@ -147,5 +142,5 @@
 <footer><div class="wrap"><span>ÑukawaStudio · Otavalo, Ecuador</span><div class="product-footer-links"><a href="../index.html#coleccion">Ver colección</a><a href="../privacidad.html">Privacidad</a></div></div></footer>
 <div class="dock" id="dock" hidden><div><strong>$24,99</strong><span id="dock-selection">Beige</span></div><a class="primary buy-whatsapp" id="dock-buy" data-keep-label="true" aria-label="Comprar por WhatsApp" target="_blank" rel="noopener" href="https://wa.me/593968604535?text=Hola%2C%20quisiera%20consultar%20por%20el%20Abrigo%20Floral%203%2F4.%20Color%3A%20Beige."><span>COMPRAR</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false" fill="none"><path d="M20.9 11.5a8.8 8.8 0 0 1-13.1 7.7l-4.6 1.2 1.2-4.4a8.8 8.8 0 1 1 16.5-4.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M8.2 7.2c.5-.5 1.1-.5 1.4.1l1 1.8c.2.4-.2.7-.7 1.2.7 1.6 1.9 2.7 3.4 3.4.6-.6.8-1.1 1.3-.8l1.8 1c.6.3.5.8.2 1.3-.4.7-1.4 1-2.2.8-3.1-.6-6.1-3.5-6.9-6.4-.2-.9.1-1.9.7-2.4Z" fill="currentColor"/></svg></a></div>
 <p class="sr" id="announce" aria-live="polite"></p>
-<script defer src="../assets/ficha/producto.js?v=9"></script>
+<script defer src="../assets/ficha/producto.js?v=10"></script>
 </body></html>
