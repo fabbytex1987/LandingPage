@@ -5,22 +5,9 @@ const variants=p.variants, sizes=Array.isArray(p.sizes)&&p.sizes.length ? p.size
 const el=id=>document.getElementById(id);
 const shippingClock=p.shippingPromo && el('shipping-clock');
 const shippingLabel=shippingClock && el('shipping-label');
-const shippingWindow=5*60*1000;
-function shippingDeadline(){
-  if(!shippingClock||!shippingLabel)return null;
-  try {
-    const key='nukawastudio:abrigo-floral:envio-2026-12-12';
-    const saved=localStorage.getItem(key);
-    if(saved!==null){
-      const expires=Number(saved);
-      return Number.isSafeInteger(expires)&&expires>0 ? expires : null;
-    }
-    const expires=Date.now()+shippingWindow;
-    localStorage.setItem(key,String(expires));
-    return expires;
-  }catch{return null;}
-}
-const shippingEnds=shippingDeadline();
+const shippingPerVisit=shippingClock && el('shipping-per-visit');
+const shippingWindowSeconds=15*60;
+let shippingEnds=shippingClock&&shippingLabel ? Date.now()+shippingWindowSeconds*1000 : null;
 const official='https://www.nukawastudio.com';
 const gallery='https://nukawastudio-galeria-publicada.unitedguide1.chatgpt.site';
 let variant=variants[0], size='', mode='look';
@@ -73,10 +60,11 @@ render(false);meta('ViewContent',analytics);
 if(shippingEnds!==null){
   let shippingInterval;
   function updateShipping(){
-    const seconds=Math.min(300,Math.max(0,Math.ceil((shippingEnds-Date.now())/1000)));
+    const seconds=Math.min(shippingWindowSeconds,Math.max(0,Math.ceil((shippingEnds-Date.now())/1000)));
     shippingClock.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
     const label=seconds>0?'Envío incluido por tiempo limitado':'Consulta el envío';
     if(shippingLabel.textContent!==label)shippingLabel.textContent=label;
+    if(shippingPerVisit)shippingPerVisit.hidden=!seconds;
     if(!seconds){
       clearInterval(shippingInterval);
       for(const id of ['buy','dock-buy'])el(id).href=contact();
@@ -85,6 +73,13 @@ if(shippingEnds!==null){
   }
   shippingClock.hidden=false;
   if(updateShipping()>0)shippingInterval=setInterval(updateShipping,250);
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    clearInterval(shippingInterval);
+    shippingEnds=Date.now()+shippingWindowSeconds*1000;
+    render(false);
+    if(updateShipping()>0)shippingInterval=setInterval(updateShipping,250);
+  });
 }
 for(const id of ['buy','dock-buy','help'])el(id).addEventListener('click',()=>{
   const help=id==='help';
