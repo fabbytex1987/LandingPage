@@ -5,7 +5,6 @@ const variants=p.variants, sizes=Array.isArray(p.sizes)&&p.sizes.length ? p.size
 const el=id=>document.getElementById(id);
 const shippingClock=p.shippingPromo && el('shipping-clock');
 const shippingLabel=shippingClock && el('shipping-label');
-const shippingPerVisit=shippingClock && el('shipping-per-visit');
 const shippingWindowSeconds=15*60;
 let shippingEnds=shippingClock&&shippingLabel ? Date.now()+shippingWindowSeconds*1000 : null;
 const official='https://www.nukawastudio.com';
@@ -64,7 +63,6 @@ if(shippingEnds!==null){
     shippingClock.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
     const label=seconds>0?'Envío incluido por tiempo limitado':'Consulta el envío';
     if(shippingLabel.textContent!==label)shippingLabel.textContent=label;
-    if(shippingPerVisit)shippingPerVisit.hidden=!seconds;
     if(!seconds){
       clearInterval(shippingInterval);
       for(const id of ['buy','dock-buy'])el(id).href=contact();
