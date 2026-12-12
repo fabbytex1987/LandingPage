@@ -3,6 +3,24 @@
 const p=JSON.parse(document.body.dataset.product);
 const variants=p.variants, sizes=Array.isArray(p.sizes)&&p.sizes.length ? p.sizes : ['XS','S','M','L','XL','XXL'];
 const el=id=>document.getElementById(id);
+const shippingClock=p.shippingPromo && el('shipping-clock');
+const shippingLabel=shippingClock && el('shipping-label');
+const shippingWindow=5*60*1000;
+function shippingDeadline(){
+  if(!shippingClock||!shippingLabel)return null;
+  try {
+    const key='nukawastudio:abrigo-floral:envio-2026-12-12';
+    const saved=localStorage.getItem(key);
+    if(saved!==null){
+      const expires=Number(saved);
+      return Number.isSafeInteger(expires)&&expires>0 ? expires : null;
+    }
+    const expires=Date.now()+shippingWindow;
+    localStorage.setItem(key,String(expires));
+    return expires;
+  }catch{return null;}
+}
+const shippingEnds=shippingDeadline();
 const official='https://www.nukawastudio.com';
 const gallery='https://nukawastudio-galeria-publicada.unitedguide1.chatgpt.site';
 let variant=variants[0], size='', mode='look';
@@ -15,7 +33,7 @@ function contact(help=false){
   const lines=[help?'Hola, ¿me ayudan a elegir la talla de este modelo: '+p.name+'?':size?'Hola, quiero pedir: '+p.name+'. ¿Me confirman disponibilidad y envío?':'Hola, quisiera consultar disponibilidad y envío de este modelo: '+p.name+'.','Precio: $'+p.price+' USD','Color: '+variant[1]];
   if(size)lines.push((help?'Talla que estoy considerando: ':'Talla: ')+size);
   if(help)lines.push('Todavía tengo dudas sobre las medidas.');
-  if(p.shippingPromo&&!help)lines.push('¿Sigue vigente el envío incluido y aplica a mi destino?');
+  if(shippingEnds!==null&&Date.now()<shippingEnds&&!help)lines.push('¿Me confirman si el envío incluido aplica a mi destino?');
   lines.push('Foto: '+official+path(variant));
   return 'https://wa.me/593968604535?text='+encodeURIComponent(lines.join('\n'));
 }
@@ -34,7 +52,8 @@ function render(announce){
   if(el('hero').getAttribute('src')!==src)el('hero').src=src;
   el('hero').alt=(mode==='detail'?'Acercamiento de ':'')+p.name+' en '+variant[1];
   el('frame').classList.toggle('detail',mode==='detail');
-  el('caption').textContent=p.captionColorOnly ? variant[1] : (mode==='detail'?'Acercamiento de la foto · ':p.name+' · ')+variant[1];
+  const caption=el('caption');
+  if(caption)caption.textContent=p.captionColorOnly ? variant[1] : (mode==='detail'?'Acercamiento de la foto · ':p.name+' · ')+variant[1];
   el('color').textContent=variant[1];el('size').textContent=size||'Sin elegir';
   document.querySelectorAll('#colors button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===variant[1])));
   document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===size)));
@@ -49,8 +68,25 @@ function render(announce){
   if(announce)el('announce').textContent='Color '+variant[1]+(size?', talla '+size:', sin talla elegida')+'.';
 }
 render(false);meta('ViewContent',analytics);
+if(shippingEnds!==null){
+  let shippingInterval;
+  function updateShipping(){
+    const seconds=Math.min(300,Math.max(0,Math.ceil((shippingEnds-Date.now())/1000)));
+    shippingClock.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+    const label=seconds>0?'Envío incluido':'Consulta el envío';
+    if(shippingLabel.textContent!==label)shippingLabel.textContent=label;
+    if(!seconds){
+      clearInterval(shippingInterval);
+      for(const id of ['buy','dock-buy'])el(id).href=contact();
+    }
+    return seconds;
+  }
+  shippingClock.hidden=false;
+  if(updateShipping()>0)shippingInterval=setInterval(updateShipping,250);
+}
 for(const id of ['buy','dock-buy','help'])el(id).addEventListener('click',()=>{
   const help=id==='help';
+  el(id).href=contact(help);
   if(!help&&size)meta('InitiateCheckout',analytics);
   meta('Contact',{content_name:p.name,content_category:p.family,contact_method:'whatsapp',page:location.pathname});
   google(p.event,{event_category:'conversion',event_label:p.label,color_seleccionado:variant[1],talla_seleccionada:size,ubicacion_boton:id});
